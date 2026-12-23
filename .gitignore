@@ -1,0 +1,21 @@
+# Project made from the kit starter (tooling-database-sql.md section 6). Not committed: virtual environment, caches,
+# downloaded sample data, draft runs.
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+/test-results/
+
+# Sample data is downloaded by db/load_snapshot.py (pinned URL + SHA-256), never committed: licence notices stay with
+# the source, and the dumps hold real-looking e-mail addresses.
+/db/downloads/
+
+# Secrets only in environment variables or .env (C-39); .env.example holds variable names only
+.env
+.env.*
+!.env.example
+
+# Machine or session only
+.claude/settings.local.json
+CLAUDE.local.md
+qa-runs/**/.qa-state.json

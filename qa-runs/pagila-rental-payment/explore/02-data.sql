@@ -1,0 +1,21 @@
+-- Bước 1: số đếm trên dữ liệu mẫu; mỗi số là quan sát O-xx, không phải oracle
+select count(*) as rentals, min(rental_date), max(rental_date), count(*) filter (where return_date is null) as open_rentals from rental;
+select count(*) as payments, min(payment_date), max(payment_date), sum(amount) as total, min(amount), max(amount), count(*) filter (where amount = 0) as zero_amount from payment;
+select c.relname as partition, count(p.*) as rows from pg_inherits i join pg_class c on c.oid = i.inhrelid left join payment p on p.tableoid = c.oid where i.inhparent = 'public.payment'::regclass group by c.relname having count(p.*) > 0 order by 1;
+select conrelid::regclass as partition, count(*) as fks from pg_constraint where contype = 'f' and conrelid::regclass::text like 'payment_p%' group by 1 order by 1;
+select count(*) as payment_before_rental from payment p join rental r on r.rental_id = p.rental_id where p.payment_date < r.rental_date;
+select count(*) as payment_customer_mismatch from payment p join rental r on r.rental_id = p.rental_id where p.customer_id <> r.customer_id;
+select count(*) as payment_orphan_rental from payment p where not exists (select 1 from rental r where r.rental_id = p.rental_id);
+select count(*) as rentals_without_payment from rental r where not exists (select 1 from payment p where p.rental_id = r.rental_id);
+select count(*) as rentals_with_many_payments from (select rental_id from payment group by rental_id having count(*) > 1) x;
+select count(*) as overlapping_pairs from rental a join rental b on a.inventory_id = b.inventory_id and a.rental_id < b.rental_id and a.rental_date < coalesce(b.return_date, 'infinity') and b.rental_date < coalesce(a.return_date, 'infinity');
+select inventory_id, count(*) as open_rentals from rental where return_date is null group by inventory_id having count(*) > 1 order by 1;
+select count(*) as return_before_rental from rental where return_date < rental_date;
+select count(*) as active_mismatch from customer where (active = 1) <> activebool or active is null;
+select count(*) as staff_store_mismatch, (select count(*) from rental) as total from rental r join staff s on s.staff_id = r.staff_id join inventory i on i.inventory_id = r.inventory_id where s.store_id <> i.store_id;
+select count(*) as rentals_inactive_customer from rental r join customer c on c.customer_id = r.customer_id where not c.activebool;
+select count(*) as inventory_never_rented from inventory i where not exists (select 1 from rental r where r.inventory_id = i.inventory_id);
+select store_id, count(*) as copies from inventory group by store_id order by 1;
+select count(*) as films_not_in_inventory from film f where not exists (select 1 from inventory i where i.film_id = f.film_id);
+select f.film_id, i.store_id, count(*) as copies, count(*) filter (where not exists (select 1 from rental r where r.inventory_id = i.inventory_id and r.return_date is null)) as in_stock from film f join inventory i on i.film_id = f.film_id group by 1,2 order by 1,2 limit 5;
+select current_setting('TimeZone') as tz, now() as server_now;

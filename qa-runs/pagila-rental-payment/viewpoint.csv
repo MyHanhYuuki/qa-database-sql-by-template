@@ -1,0 +1,31 @@
+viewpoint_id,linked_ac,object,check_type,viewpoint,technique,priority,scope,source,invariant
+VP-01,AC-1,public.film_in_stock,logic,"Tập bản đĩa có sẵn khớp truy vấn độc lập trên nhiều cặp phim, cửa hàng (có bản đĩa đang thuê, không có bản đĩa, chưa từng thuê)",Equivalence Partitioning,high,in,Q13,
+VP-02,AC-1,public.film_in_stock,logic,"Bản đĩa rời tập có sẵn khi thuê, quay lại khi trả",State Transition,high,in,Q13,
+VP-03,AC-2,public.inventory_held_by_customer,logic,"Khách đang giữ bản đĩa khớp lượt thuê mở; NULL khi không có lượt mở",Equivalence Partitioning,high,in,Q14,
+VP-04,AC-2,public.inventory_held_by_customer,logic,"Mở → khách; trả → NULL; bản đĩa mới chưa từng thuê → NULL",State Transition,medium,in,Q14,
+VP-05,AC-3,public.rental,constraint,"Lượt thuê mở thứ hai trên cùng bản đĩa bị từ chối",Error Guessing,high,in,Q1,
+VP-06,AC-3,public.rental,reconciliation,"Không có cặp lượt thuê chồng thời gian trên cùng bản đĩa, kể cả lượt đã trả",Error Guessing,high,in,"O-01, O-02, Q1, Q22",INV-01
+VP-29,AC-3,public.rental,reconciliation,"Biên nửa mở: trả và thuê lại cùng thời điểm không bị tính là chồng",Boundary Value Analysis,medium,in,"Q1, Q22",INV-01
+VP-07,AC-3,public.rental,concurrency,"Hai phiên kiểm rồi thuê cùng bản đĩa ở READ COMMITTED: đúng một lượt mở",Error Guessing,high,in,Q17,
+VP-08,AC-3,public.rental,concurrency,"Hai phiên kiểm rồi thuê ở SERIALIZABLE: một commit, một bị từ chối (23505 / 23P01 / 40001)",Error Guessing,medium,in,Q17,
+VP-09,AC-3,public.rental,concurrency,"Hai phiên cùng trả một lượt thuê: đúng một phiên ghi",Error Guessing,medium,in,Q17,
+VP-10,AC-4,public.last_updated,logic,"Bảng quyết định trigger trên rental: UPDATE thường, UPDATE tự ghi last_update, UPDATE không đổi, INSERT có / không có last_update",Decision Table,medium,in,Q15,
+VP-11,AC-4,public.last_updated,logic,"Trigger trên inventory đặt thời điểm giao dịch",Equivalence Partitioning,low,in,Q15,
+VP-12,AC-5,public.payment,logic,"Thanh toán vào đúng phân vùng tháng UTC",Equivalence Partitioning,medium,in,"Q10, Q11",
+VP-13,AC-5,public.payment,constraint,"Biên ngày: trước ngày mở, ngày mở, cuối phân vùng cuối, sau phân vùng cuối, ngày hiện tại",Boundary Value Analysis,high,in,"O-09, Q11",
+VP-14,AC-6,public.payment,constraint,"Biên tiền: -0,01; 0,00; 999,99; 1000,00; làm tròn 1,005",Boundary Value Analysis,high,in,"Q8, Q9",
+VP-15,AC-7,public.payment,constraint,"Thanh toán mồ côi bị từ chối ở phân vùng có và không có khoá ngoại",Equivalence Partitioning,high,in,"O-10, Q12",
+VP-16,AC-7,public.payment,reconciliation,"Không có thanh toán mồ côi trên dữ liệu",Error Guessing,high,in,Q12,INV-02
+VP-17,AC-8,public.payment,reconciliation,"Khách của thanh toán bằng khách của lượt thuê",Error Guessing,high,in,"O-04, Q3",INV-03
+VP-18,AC-8,public.payment,reconciliation,"Thanh toán không sớm hơn ngày thuê",Error Guessing,high,in,"O-03, Q2",INV-04
+VP-19,AC-6,public.payment,reconciliation,"Không có thanh toán âm trên dữ liệu",Error Guessing,medium,in,Q8,INV-05
+VP-20,AC-9,public.rental;public.payment,transaction,"Thuê rồi trả tiền trong một giao dịch, bước trả tiền lỗi: không lưu gì",Error Guessing,high,in,Q16,
+VP-21,AC-10,public.rental;public.payment,permission,"Vai test không TRUNCATE, không ALTER",Error Guessing,medium,in,Q18,
+VP-22,AC-11,db/migrations,migration,"Pha mở rộng 001: lên, xuống, lên lại; kiểu, mặc định, trigger; luật last_update",State Transition,high,in,Q19,
+VP-30,AC-11,db/migrations,migration,"Pha thu hẹp 002: lên, xuống, lên lại; NOT NULL, gỡ trigger; không đổi dữ liệu",State Transition,high,in,Q19,
+VP-23,AC-11,db/migrations,migration,"Code ghi cũ chạy ở pha mở rộng, bị chặn ở pha thu hẹp; NOT NULL",Decision Table,high,in,Q19,
+VP-24,AC-11,db/migrations,migration,"Hạn trả của mọi lượt thuê sau backfill đúng công thức",Error Guessing,high,in,Q19,INV-06
+VP-25,AC-11,db/migrations,migration,"Migration bị chặn khoá dừng sau lock_timeout, không để lại thay đổi",Error Guessing,medium,in,Q19,
+VP-26,-,public.customer,reconciliation,"active lệch activebool",Error Guessing,low,out,"O-05, Q4",
+VP-27,-,public.rental,reconciliation,"Nhân viên khác cửa hàng của bản đĩa",Error Guessing,low,out,"O-06, Q5",
+VP-28,-,public.rental,reconciliation,"Phí trễ hạn của lượt thuê mở quá hạn",Error Guessing,low,out,"O-13, Q20",

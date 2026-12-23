@@ -1,0 +1,37 @@
+{
+  "_comment": "Pinned sample data (DS-xx): downloaded by db/load_snapshot.py, never committed. url and sha256 stay on one line. strip_lines: exact lines removed after the checksum (psql commands that drop or switch databases). row_counts: every table after loading (partitions counted in their parent); a load or a fresh copy with other counts stops.",
+  "datasets": {
+    "pagila": {
+      "id": "DS-01",
+      "source": "Pagila 4.1.2+ (PostgreSQL port of Sakila), commit 6ea53f812254c91a602f61c0ef62beca3fa676b1",
+      "license": "PostgreSQL License",
+      "files": [
+        { "name": "pagila-schema.sql", "bytes": 89841, "url": "https://raw.githubusercontent.com/devrimgunduz/pagila/6ea53f812254c91a602f61c0ef62beca3fa676b1/pagila-schema.sql", "sha256": "071ee940a73c8f4fad2997185788065291607e2c55559e3747959e8275391536" },
+        { "name": "pagila-data.sql", "bytes": 13074106, "url": "https://raw.githubusercontent.com/devrimgunduz/pagila/6ea53f812254c91a602f61c0ef62beca3fa676b1/pagila-data.sql", "sha256": "a88efa94c7ae8bc9cf55def4efc9f164d064d5b9cd93f11719ba3b5ace1602f7" }
+      ],
+      "strip_lines": [],
+      "prep": "db/prep_pagila.sql",
+      "row_counts": {
+        "public.actor": 200, "public.address": 1003, "public.category": 16, "public.city": 600, "public.country": 109,
+        "public.customer": 999, "public.film": 1000, "public.film_actor": 5462, "public.film_category": 2367,
+        "public.film_embedding": 1000, "public.inventory": 4581, "public.language": 6, "public.payment": 51061,
+        "public.rental": 51805, "public.staff": 1500, "public.store": 500
+      }
+    },
+    "chinook": {
+      "id": "DS-02",
+      "source": "Chinook Database 1.4.5, PostgreSQL script of the release",
+      "license": "MIT",
+      "files": [
+        { "name": "Chinook_PostgreSql.sql", "bytes": 600200, "url": "https://github.com/lerocha/chinook-database/releases/download/v1.4.5/Chinook_PostgreSql.sql", "sha256": "e3fde5c1a5b51a2a91429a702c9ca6e69ba56e6c7f5e112724d70c3d03db695e" }
+      ],
+      "strip_lines": ["DROP DATABASE IF EXISTS chinook;", "CREATE DATABASE chinook;", "\\c chinook;"],
+      "prep": "db/prep_chinook.sql",
+      "row_counts": {
+        "public.album": 347, "public.artist": 275, "public.customer": 59, "public.employee": 8, "public.genre": 25,
+        "public.invoice": 412, "public.invoice_line": 2240, "public.media_type": 5, "public.playlist": 18,
+        "public.playlist_track": 8715, "public.track": 3503
+      }
+    }
+  }
+}

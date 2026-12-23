@@ -1,0 +1,6 @@
+{
+  "targets": [
+    { "origin": "postgresql://127.0.0.1:55432", "role": "database server of the project (docker-compose.yml), from the host; CI maps the service to the same port" }
+  ],
+  "loopbackAliases": true
+}

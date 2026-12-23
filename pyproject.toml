@@ -1,0 +1,25 @@
+# Project made from the kit starter (tooling-database-sql.md section 7). Not installed as a package: this file pins the
+# direct dependencies and configures pytest. Exact versions of every package, with hashes: requirements-lock.txt
+# (python -m pip install --require-hashes -r requirements-lock.txt).
+[project]
+name = "qa-database-sql-by-template"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "psycopg[binary]==3.3.10",
+    "pytest==9.2.0",
+]
+
+[tool.pytest.ini_options]
+# scripts/ and db/ hold the run scripts and their shared code (lib/); tests and unit tests import them by name.
+pythonpath = ["scripts", "db"]
+testpaths = ["tests"]
+# No cache folder; unknown markers are errors; an xfail that passes fails (a known failure is never a silent pass).
+addopts = "-p no:cacheprovider --strict-markers -ra"
+xfail_strict = true
+markers = [
+    "feature(name): feature of qa-runs/<name>/ the test belongs to (run_tests.py selects by it)",
+    "tc(*ids): test case ids TC-xxx of test-cases.csv covered by the test (RTM)",
+    "invariant(*ids): invariant ids INV-nn of casebook.md checked by the test (needs a negative control)",
+    "sut(*objects): database objects under test, schema.name (the oracle must not call them)",
+]
