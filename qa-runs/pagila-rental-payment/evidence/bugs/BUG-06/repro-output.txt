@@ -1,0 +1,30 @@
+-- Lần 1: CSDL mới sao từ template pagila, vai qa_test, psql trong container qua TCP, ngày 2026-12-23
+ mismatched | rentals 
+------------+---------
+          5 |       1
+(1 row)
+
+ payment_id | rental_id | payment_customer | rental_customer | amount 
+------------+-----------+------------------+-----------------+--------
+      17206 |      4591 |              577 |             182 |   0.99
+      19518 |      4591 |               16 |             182 |   1.99
+      25162 |      4591 |              259 |             182 |   1.99
+      29163 |      4591 |              401 |             182 |   0.99
+      31834 |      4591 |              546 |             182 |   3.99
+(5 rows)
+
+-- Lần 2: CSDL mới sao từ template pagila, vai qa_test, psql trong container qua TCP, ngày 2026-12-23
+ mismatched | rentals 
+------------+---------
+          5 |       1
+(1 row)
+
+ payment_id | rental_id | payment_customer | rental_customer | amount 
+------------+-----------+------------------+-----------------+--------
+      17206 |      4591 |              577 |             182 |   0.99
+      19518 |      4591 |               16 |             182 |   1.99
+      25162 |      4591 |              259 |             182 |   1.99
+      29163 |      4591 |              401 |             182 |   0.99
+      31834 |      4591 |              546 |             182 |   3.99
+(5 rows)
+

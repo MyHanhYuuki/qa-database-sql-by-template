@@ -1,0 +1,30 @@
+-- Lần 1: CSDL mới sao từ template pagila, vai qa_test, psql trong container qua TCP, ngày 2026-12-23
+BEGIN
+ payment_id | amount 
+------------+--------
+     102095 |  -5.00
+(1 row)
+
+INSERT 0 1
+ negative_payments 
+-------------------
+                 1
+(1 row)
+
+ROLLBACK
+
+-- Lần 2: CSDL mới sao từ template pagila, vai qa_test, psql trong container qua TCP, ngày 2026-12-23
+BEGIN
+ payment_id | amount 
+------------+--------
+     102095 |  -5.00
+(1 row)
+
+INSERT 0 1
+ negative_payments 
+-------------------
+                 1
+(1 row)
+
+ROLLBACK
+

@@ -1,0 +1,1088 @@
+{
+ "run_id": "run-20261223T114604Z",
+ "mode": "official",
+ "feature": "pagila-rental-payment",
+ "started_at": "2026-12-23T11:46:04+00:00",
+ "finished_at": "2026-12-23T11:46:43+00:00",
+ "commit": "fad9a28",
+ "dirty": false,
+ "uncommitted": [],
+ "code_hash": "39f9651440da6bb1b6e5a0165edb65fe220ed219bd8e89e7d8fc4f00922ec071",
+ "image": {
+  "pinned": "pgvector/pgvector@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d",
+  "container": "qa-db",
+  "context": "default",
+  "image_id": "sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d",
+  "repo_digests": [
+   "pgvector/pgvector@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d"
+  ],
+  "ports": {
+   "5432/tcp": [
+    {
+     "HostIp": "127.0.0.1",
+     "HostPort": "55432"
+    }
+   ]
+  }
+ },
+ "server": {
+  "server_version": "18.7 (Debian 18.7-1.pgdg13+5)"
+ },
+ "versions": {
+  "python": "3.12.10",
+  "psycopg": "3.3.10",
+  "pytest": "9.2.0"
+ },
+ "datasets": {
+  "pagila": {
+   "id": "DS-01",
+   "files": [
+    {
+     "name": "pagila-schema.sql",
+     "sha256": "071ee940a73c8f4fad2997185788065291607e2c55559e3747959e8275391536"
+    },
+    {
+     "name": "pagila-data.sql",
+     "sha256": "a88efa94c7ae8bc9cf55def4efc9f164d064d5b9cd93f11719ba3b5ace1602f7"
+    }
+   ],
+   "run_db": "qa_run_20261223t114604z_pagila",
+   "kept": false
+  },
+  "chinook": {
+   "id": "DS-02",
+   "files": [
+    {
+     "name": "Chinook_PostgreSql.sql",
+     "sha256": "e3fde5c1a5b51a2a91429a702c9ca6e69ba56e6c7f5e112724d70c3d03db695e"
+    }
+   ],
+   "run_db": "qa_run_20261223t114604z_chinook",
+   "kept": false
+  }
+ },
+ "baseline_before": {
+  "pagila": {
+   "public.actor": {
+    "rows": 200,
+    "hash": "0f75183a35676d20ce1cd191a9e008a3"
+   },
+   "public.address": {
+    "rows": 1003,
+    "hash": "a455202de9a6fce57849f1d2f2aa6360"
+   },
+   "public.category": {
+    "rows": 16,
+    "hash": "e73191953e25361e0b3c053064d59120"
+   },
+   "public.city": {
+    "rows": 600,
+    "hash": "a4bb3fe27264827f1e6f526349de6a5d"
+   },
+   "public.country": {
+    "rows": 109,
+    "hash": "05f48e504f61367986b1948ab12cd9ce"
+   },
+   "public.customer": {
+    "rows": 999,
+    "hash": "e788be40d8f067c432f461fe7ef822e2"
+   },
+   "public.film": {
+    "rows": 1000,
+    "hash": "a89bc0938ed5d0b6c3212fb9656a8f39"
+   },
+   "public.film_actor": {
+    "rows": 5462,
+    "hash": "e69d50fcf1e5017419cf7b909fcd94a8"
+   },
+   "public.film_category": {
+    "rows": 2367,
+    "hash": "3d5c5c7492466b495d906cf426f59d89"
+   },
+   "public.film_embedding": {
+    "rows": 1000,
+    "hash": "695a5bc9cef99a86cdb24e3ba17d1db2"
+   },
+   "public.inventory": {
+    "rows": 4581,
+    "hash": "b1c2e67b267aa99ee3399f1dc1a771fb"
+   },
+   "public.language": {
+    "rows": 6,
+    "hash": "4008c6d8bde47cdc9cbf954aba017893"
+   },
+   "public.payment": {
+    "rows": 51061,
+    "hash": "098267802b6752f58f2c85e2a038d85e"
+   },
+   "public.rental": {
+    "rows": 51805,
+    "hash": "39955b1b57f1a4caeec17bcb20e25289"
+   },
+   "public.staff": {
+    "rows": 1500,
+    "hash": "def1aad44a874a2681cc46522349d68e"
+   },
+   "public.store": {
+    "rows": 500,
+    "hash": "e7c84fc714ec644a4e45de929761efea"
+   },
+   "#catalog": {
+    "rows": 1989,
+    "hash": "8e5dddd26b19ee94401316a730e70725"
+   }
+  },
+  "chinook": {
+   "public.album": {
+    "rows": 347,
+    "hash": "0c777714cb50f5131d2ca1cafee5fae9"
+   },
+   "public.artist": {
+    "rows": 275,
+    "hash": "9604e44f820f7eded58c0a943fdbf336"
+   },
+   "public.customer": {
+    "rows": 59,
+    "hash": "fd5833dbea78eb75f0ac04bd330a07a0"
+   },
+   "public.employee": {
+    "rows": 8,
+    "hash": "e293905defec2375d588ff7a9b4db7ed"
+   },
+   "public.genre": {
+    "rows": 25,
+    "hash": "360f3c7e609dab61abf70a240f21599d"
+   },
+   "public.invoice": {
+    "rows": 412,
+    "hash": "85a28c5cf5af5ce8e50b307cb5996c62"
+   },
+   "public.invoice_line": {
+    "rows": 2240,
+    "hash": "bf50ccff3d1031f43d596b1049e29262"
+   },
+   "public.media_type": {
+    "rows": 5,
+    "hash": "7120734e6ec810d2a068afaab18ddf2a"
+   },
+   "public.playlist": {
+    "rows": 18,
+    "hash": "09ae29d2e7918327dd9082af0a3a551e"
+   },
+   "public.playlist_track": {
+    "rows": 8715,
+    "hash": "8bb6bcfdd37ddd55790e31828364bcbc"
+   },
+   "public.track": {
+    "rows": 3503,
+    "hash": "2682edd66b20834c7f6b655213f62e44"
+   },
+   "#catalog": {
+    "rows": 196,
+    "hash": "7e215e1bd2576b35be26ecd8bb1ced5c"
+   }
+  }
+ },
+ "baseline_after": {
+  "pagila": {
+   "public.actor": {
+    "rows": 200,
+    "hash": "0f75183a35676d20ce1cd191a9e008a3"
+   },
+   "public.address": {
+    "rows": 1003,
+    "hash": "a455202de9a6fce57849f1d2f2aa6360"
+   },
+   "public.category": {
+    "rows": 16,
+    "hash": "e73191953e25361e0b3c053064d59120"
+   },
+   "public.city": {
+    "rows": 600,
+    "hash": "a4bb3fe27264827f1e6f526349de6a5d"
+   },
+   "public.country": {
+    "rows": 109,
+    "hash": "05f48e504f61367986b1948ab12cd9ce"
+   },
+   "public.customer": {
+    "rows": 999,
+    "hash": "e788be40d8f067c432f461fe7ef822e2"
+   },
+   "public.film": {
+    "rows": 1000,
+    "hash": "a89bc0938ed5d0b6c3212fb9656a8f39"
+   },
+   "public.film_actor": {
+    "rows": 5462,
+    "hash": "e69d50fcf1e5017419cf7b909fcd94a8"
+   },
+   "public.film_category": {
+    "rows": 2367,
+    "hash": "3d5c5c7492466b495d906cf426f59d89"
+   },
+   "public.film_embedding": {
+    "rows": 1000,
+    "hash": "695a5bc9cef99a86cdb24e3ba17d1db2"
+   },
+   "public.inventory": {
+    "rows": 4581,
+    "hash": "b1c2e67b267aa99ee3399f1dc1a771fb"
+   },
+   "public.language": {
+    "rows": 6,
+    "hash": "4008c6d8bde47cdc9cbf954aba017893"
+   },
+   "public.payment": {
+    "rows": 51061,
+    "hash": "098267802b6752f58f2c85e2a038d85e"
+   },
+   "public.rental": {
+    "rows": 51805,
+    "hash": "39955b1b57f1a4caeec17bcb20e25289"
+   },
+   "public.staff": {
+    "rows": 1500,
+    "hash": "def1aad44a874a2681cc46522349d68e"
+   },
+   "public.store": {
+    "rows": 500,
+    "hash": "e7c84fc714ec644a4e45de929761efea"
+   },
+   "#catalog": {
+    "rows": 1989,
+    "hash": "8e5dddd26b19ee94401316a730e70725"
+   }
+  },
+  "chinook": {
+   "public.album": {
+    "rows": 347,
+    "hash": "0c777714cb50f5131d2ca1cafee5fae9"
+   },
+   "public.artist": {
+    "rows": 275,
+    "hash": "9604e44f820f7eded58c0a943fdbf336"
+   },
+   "public.customer": {
+    "rows": 59,
+    "hash": "fd5833dbea78eb75f0ac04bd330a07a0"
+   },
+   "public.employee": {
+    "rows": 8,
+    "hash": "e293905defec2375d588ff7a9b4db7ed"
+   },
+   "public.genre": {
+    "rows": 25,
+    "hash": "360f3c7e609dab61abf70a240f21599d"
+   },
+   "public.invoice": {
+    "rows": 412,
+    "hash": "85a28c5cf5af5ce8e50b307cb5996c62"
+   },
+   "public.invoice_line": {
+    "rows": 2240,
+    "hash": "bf50ccff3d1031f43d596b1049e29262"
+   },
+   "public.media_type": {
+    "rows": 5,
+    "hash": "7120734e6ec810d2a068afaab18ddf2a"
+   },
+   "public.playlist": {
+    "rows": 18,
+    "hash": "09ae29d2e7918327dd9082af0a3a551e"
+   },
+   "public.playlist_track": {
+    "rows": 8715,
+    "hash": "8bb6bcfdd37ddd55790e31828364bcbc"
+   },
+   "public.track": {
+    "rows": 3503,
+    "hash": "2682edd66b20834c7f6b655213f62e44"
+   },
+   "#catalog": {
+    "rows": 196,
+    "hash": "7e215e1bd2576b35be26ecd8bb1ced5c"
+   }
+  }
+ },
+ "baseline_diff": {},
+ "leftover_disposable": [],
+ "migrations": [
+  "migrate up qa_tmp_3108d13ec14c: 1 phiên bản",
+  "migrate down qa_tmp_3108d13ec14c: 1 phiên bản",
+  "migrate up qa_tmp_3108d13ec14c: 1 phiên bản",
+  "migrate up qa_tmp_3108d13ec14c: 1 phiên bản",
+  "migrate down qa_tmp_3108d13ec14c: 1 phiên bản",
+  "migrate up qa_tmp_3108d13ec14c: 1 phiên bản",
+  "migrate down qa_tmp_3108d13ec14c: 2 phiên bản",
+  "migrate up qa_tmp_3108d13ec14c: 2 phiên bản",
+  "migrate up qa_tmp_6214de82aa91: 1 phiên bản",
+  "migrate up qa_tmp_6214de82aa91: 1 phiên bản",
+  "migrate down qa_tmp_6214de82aa91: 1 phiên bản",
+  "migrate up qa_tmp_72b337e3a103: 1 phiên bản",
+  "migrate up qa_tmp_941b950db1b9: up 001_rental_due_date_expand lỗi, đã rollback: canceling statement due to lock timeout"
+ ],
+ "collected": 29,
+ "pytest_exit": 1,
+ "results": {
+  "passed": 21,
+  "failed": 8,
+  "skipped": 0,
+  "xfailed": 0,
+  "xpassed": 0,
+  "error": 0
+ },
+ "tests": [
+  {
+   "nodeid": "tests/test_due_date_migration.py::test_due_date_migration_up_down_up",
+   "tc": [
+    "TC-022"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 11.369,
+   "properties": {},
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_due_date_migration.py::test_old_writer_works_in_expand_and_is_refused_after_contract",
+   "tc": [
+    "TC-023"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 2.01,
+   "properties": {},
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_due_date_migration.py::test_backfilled_due_date_follows_the_formula",
+   "tc": [
+    "TC-024"
+   ],
+   "invariant": [
+    "INV-06"
+   ],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 3.102,
+   "properties": {
+    "negative_control": [
+     {
+      "invariant": "INV-06",
+      "query_sha256": "2fb49593158289d34591016be987ef9168512d33bdcc275dc08da7124cad1a33",
+      "before": 0,
+      "broken": 1,
+      "after": 0
+     }
+    ]
+   },
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_due_date_migration.py::test_blocked_migration_stops_after_lock_timeout_and_leaves_nothing",
+   "tc": [
+    "TC-025"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 5.905,
+   "properties": {},
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_last_updated.py::test_rental_last_update_decision_table",
+   "tc": [
+    "TC-010"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.192,
+   "properties": {},
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_last_updated.py::test_inventory_last_update_is_set_on_update",
+   "tc": [
+    "TC-011"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.034,
+   "properties": {},
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_payment.py::test_payment_goes_to_the_partition_of_its_utc_month",
+   "tc": [
+    "TC-012"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.029,
+   "properties": {},
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_payment.py::test_payment_date_boundaries",
+   "tc": [
+    "TC-013"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "failed",
+   "phases": {
+    "setup": "passed",
+    "call": "failed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.1,
+   "properties": {},
+   "ignored_properties": [],
+   "message": "tests\\test_payment.py:67: AssertionError"
+  },
+  {
+   "nodeid": "tests/test_payment.py::test_payment_amount_boundaries_and_rounding",
+   "tc": [
+    "TC-014"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "failed",
+   "phases": {
+    "setup": "passed",
+    "call": "failed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.123,
+   "properties": {},
+   "ignored_properties": [],
+   "message": "tests\\test_payment.py:91: AssertionError"
+  },
+  {
+   "nodeid": "tests/test_payment.py::test_orphan_payment_is_refused_in_every_partition",
+   "tc": [
+    "TC-015"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "failed",
+   "phases": {
+    "setup": "passed",
+    "call": "failed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.095,
+   "properties": {},
+   "ignored_properties": [],
+   "message": "tests\\test_payment.py:114: AssertionError"
+  },
+  {
+   "nodeid": "tests/test_payment.py::test_no_orphan_payment_in_the_data",
+   "tc": [
+    "TC-016"
+   ],
+   "invariant": [
+    "INV-02"
+   ],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.328,
+   "properties": {
+    "negative_control": [
+     {
+      "invariant": "INV-02",
+      "query_sha256": "553bacb073dcc8e2fea39bfad5beace532fe2e163552516567450547e05bac19",
+      "before": 0,
+      "broken": 1,
+      "after": 0
+     },
+     {
+      "invariant": "INV-02",
+      "query_sha256": "553bacb073dcc8e2fea39bfad5beace532fe2e163552516567450547e05bac19",
+      "before": 0,
+      "broken": 1,
+      "after": 0
+     },
+     {
+      "invariant": "INV-02",
+      "query_sha256": "553bacb073dcc8e2fea39bfad5beace532fe2e163552516567450547e05bac19",
+      "before": 0,
+      "broken": 1,
+      "after": 0
+     }
+    ]
+   },
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_payment.py::test_payment_customer_is_the_rental_customer",
+   "tc": [
+    "TC-017"
+   ],
+   "invariant": [
+    "INV-03"
+   ],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "failed",
+   "phases": {
+    "setup": "passed",
+    "call": "failed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.157,
+   "properties": {
+    "negative_control": [
+     {
+      "invariant": "INV-03",
+      "query_sha256": "0181cbfc9877bf640f2d251829bda01a6468ff9bf27c740e7c0d6677cf2b6af6",
+      "before": 0,
+      "broken": 1,
+      "after": 0
+     }
+    ]
+   },
+   "ignored_properties": [],
+   "message": "scripts\\lib\\sqlguard.py:118: InvariantViolated"
+  },
+  {
+   "nodeid": "tests/test_payment.py::test_payment_is_not_before_the_rental",
+   "tc": [
+    "TC-018"
+   ],
+   "invariant": [
+    "INV-04"
+   ],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "failed",
+   "phases": {
+    "setup": "passed",
+    "call": "failed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.379,
+   "properties": {
+    "negative_control": [
+     {
+      "invariant": "INV-04",
+      "query_sha256": "5366b2412d9b6dfa48922cc70f43d8b85685d43a4776425883aea530e33dc191",
+      "before": 0,
+      "broken": 1,
+      "after": 0
+     }
+    ]
+   },
+   "ignored_properties": [],
+   "message": "scripts\\lib\\sqlguard.py:118: InvariantViolated"
+  },
+  {
+   "nodeid": "tests/test_payment.py::test_no_negative_payment_in_the_data",
+   "tc": [
+    "TC-019"
+   ],
+   "invariant": [
+    "INV-05"
+   ],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.048,
+   "properties": {
+    "negative_control": [
+     {
+      "invariant": "INV-05",
+      "query_sha256": "ef8d6e45227f66ca682d85791df868ffd4fead4427da869cccdd1ff718a18edd",
+      "before": 0,
+      "broken": 1,
+      "after": 0
+     }
+    ]
+   },
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_rental_concurrency.py::test_check_then_rent_read_committed_gives_one_open_rental",
+   "tc": [
+    "TC-007"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "failed",
+   "phases": {
+    "setup": "passed",
+    "call": "failed",
+    "teardown": "passed"
+   },
+   "duration_s": 1.559,
+   "properties": {
+    "x_of_n": [
+     {
+      "x": 0,
+      "n": 20,
+      "what": "READ COMMITTED: đúng một lượt thuê mở khi hai phiên kiểm rồi thuê"
+     }
+    ]
+   },
+   "ignored_properties": [],
+   "message": "tests\\test_rental_concurrency.py:94: AssertionError"
+  },
+  {
+   "nodeid": "tests/test_rental_concurrency.py::test_check_then_rent_serializable_refuses_the_second",
+   "tc": [
+    "TC-008"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 1.448,
+   "properties": {
+    "x_of_n": [
+     {
+      "x": 20,
+      "n": 20,
+      "what": "SERIALIZABLE: phiên sau bị từ chối, đúng một lượt thuê mở"
+     }
+    ]
+   },
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_rental_concurrency.py::test_two_sessions_return_the_same_rental_once",
+   "tc": [
+    "TC-009"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 2.446,
+   "properties": {
+    "x_of_n": [
+     {
+      "x": 20,
+      "n": 20,
+      "what": "hai phiên trả cùng lượt thuê: đúng một phiên ghi"
+     }
+    ]
+   },
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_rental_functions.py::test_film_in_stock_matches_independent_query_per_partition",
+   "tc": [
+    "TC-001"
+   ],
+   "invariant": [],
+   "sut": [
+    "public.film_in_stock"
+   ],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.046,
+   "properties": {},
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_rental_functions.py::test_copy_leaves_and_comes_back_to_stock",
+   "tc": [
+    "TC-002"
+   ],
+   "invariant": [],
+   "sut": [
+    "public.film_in_stock"
+   ],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.128,
+   "properties": {},
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_rental_functions.py::test_held_by_customer_matches_open_rentals",
+   "tc": [
+    "TC-003"
+   ],
+   "invariant": [],
+   "sut": [
+    "public.inventory_held_by_customer"
+   ],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.188,
+   "properties": {},
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_rental_functions.py::test_oracle_queries_are_the_ones_of_the_casebook",
+   "tc": [
+    "TC-001"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.002,
+   "properties": {},
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_rental_functions.py::test_held_by_customer_follows_the_rental_life_cycle",
+   "tc": [
+    "TC-004"
+   ],
+   "invariant": [],
+   "sut": [
+    "public.inventory_held_by_customer"
+   ],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.162,
+   "properties": {},
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_rental_rules.py::test_second_open_rental_on_the_same_copy_is_refused",
+   "tc": [
+    "TC-005"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "failed",
+   "phases": {
+    "setup": "passed",
+    "call": "failed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.034,
+   "properties": {},
+   "ignored_properties": [],
+   "message": "tests\\test_rental_rules.py:42: AssertionError"
+  },
+  {
+   "nodeid": "tests/test_rental_rules.py::test_rentals_of_a_copy_do_not_overlap",
+   "tc": [
+    "TC-006"
+   ],
+   "invariant": [
+    "INV-01"
+   ],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "failed",
+   "phases": {
+    "setup": "passed",
+    "call": "failed",
+    "teardown": "passed"
+   },
+   "duration_s": 4.929,
+   "properties": {
+    "negative_control": [
+     {
+      "invariant": "INV-01",
+      "query_sha256": "39c21a612a101ba871a3dcd9b8724eaeb42c3279d73b02d5119e5a66f168b777",
+      "before": 0,
+      "broken": 1,
+      "after": 0
+     }
+    ]
+   },
+   "ignored_properties": [],
+   "message": "scripts\\lib\\sqlguard.py:118: InvariantViolated"
+  },
+  {
+   "nodeid": "tests/test_rental_rules.py::test_rent_and_pay_failing_at_payment_keeps_nothing",
+   "tc": [
+    "TC-020"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.062,
+   "properties": {},
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_rental_rules.py::test_application_role_cannot_truncate_or_alter[truncate public.rental]",
+   "tc": [
+    "TC-021"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.049,
+   "properties": {},
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_rental_rules.py::test_application_role_cannot_truncate_or_alter[truncate public.payment]",
+   "tc": [
+    "TC-021"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.054,
+   "properties": {},
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_rental_rules.py::test_application_role_cannot_truncate_or_alter[alter table public.rental add column qa_probe int]",
+   "tc": [
+    "TC-021"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.05,
+   "properties": {},
+   "ignored_properties": [],
+   "message": null
+  },
+  {
+   "nodeid": "tests/test_rental_rules.py::test_application_role_cannot_truncate_or_alter[alter table public.payment add column qa_probe int]",
+   "tc": [
+    "TC-021"
+   ],
+   "invariant": [],
+   "sut": [],
+   "feature": [
+    "pagila-rental-payment"
+   ],
+   "outcome": "passed",
+   "phases": {
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed"
+   },
+   "duration_s": 0.047,
+   "properties": {},
+   "ignored_properties": [],
+   "message": null
+  }
+ ],
+ "repeats": [
+  {
+   "nodeid": "tests/test_rental_concurrency.py::test_check_then_rent_read_committed_gives_one_open_rental",
+   "x": 0,
+   "n": 20,
+   "what": "READ COMMITTED: đúng một lượt thuê mở khi hai phiên kiểm rồi thuê"
+  },
+  {
+   "nodeid": "tests/test_rental_concurrency.py::test_check_then_rent_serializable_refuses_the_second",
+   "x": 20,
+   "n": 20,
+   "what": "SERIALIZABLE: phiên sau bị từ chối, đúng một lượt thuê mở"
+  },
+  {
+   "nodeid": "tests/test_rental_concurrency.py::test_two_sessions_return_the_same_rental_once",
+   "x": 20,
+   "n": 20,
+   "what": "hai phiên trả cùng lượt thuê: đúng một phiên ghi"
+  }
+ ],
+ "outcome": "failed",
+ "valid": true,
+ "reasons": [],
+ "exit_code": 1
+}

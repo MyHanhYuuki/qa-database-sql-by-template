@@ -1,0 +1,48 @@
+-- Lần 1: CSDL mới sao từ template pagila, vai qa_test, psql trong container qua TCP, ngày 2026-12-23
+BEGIN
+    partition     | fks 
+------------------+-----
+ payment_p2022_01 |   3
+ payment_p2022_02 |   3
+ payment_p2022_03 |   3
+ payment_p2022_04 |   3
+ payment_p2022_05 |   3
+ payment_p2022_06 |   3
+(6 rows)
+
+ROLLBACK
+BEGIN
+    partition     | rental_id 
+------------------+-----------
+ payment_p2025_11 |     92559
+(1 row)
+
+INSERT 0 1
+ROLLBACK
+psql:<stdin>:9: ERROR:  insert or update on table "payment_p2022_04" violates foreign key constraint "payment_p2022_04_rental_id_fkey"
+DETAIL:  Key (rental_id)=(92559) is not present in table "rental".
+
+-- Lần 2: CSDL mới sao từ template pagila, vai qa_test, psql trong container qua TCP, ngày 2026-12-23
+BEGIN
+    partition     | fks 
+------------------+-----
+ payment_p2022_01 |   3
+ payment_p2022_02 |   3
+ payment_p2022_03 |   3
+ payment_p2022_04 |   3
+ payment_p2022_05 |   3
+ payment_p2022_06 |   3
+(6 rows)
+
+ROLLBACK
+BEGIN
+    partition     | rental_id 
+------------------+-----------
+ payment_p2025_11 |     92559
+(1 row)
+
+INSERT 0 1
+ROLLBACK
+psql:<stdin>:9: ERROR:  insert or update on table "payment_p2022_04" violates foreign key constraint "payment_p2022_04_rental_id_fkey"
+DETAIL:  Key (rental_id)=(92559) is not present in table "rental".
+

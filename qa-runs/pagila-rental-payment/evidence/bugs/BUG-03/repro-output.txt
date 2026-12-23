@@ -1,0 +1,30 @@
+-- Lần 1: CSDL mới sao từ template pagila, vai qa_test, psql trong container qua TCP, ngày 2026-12-23
+BEGIN
+                           last_partition_bound                           
+--------------------------------------------------------------------------
+ FOR VALUES FROM ('2026-07-01 00:00:00+00') TO ('2026-08-01 00:00:00+00')
+(1 row)
+
+ROLLBACK
+BEGIN
+ROLLBACK
+psql:<stdin>:7: ERROR:  no partition of relation "payment" found for row
+DETAIL:  Partition key of the failing row contains (payment_date) = (2026-08-01 00:00:00+00).
+psql:<stdin>:10: ERROR:  no partition of relation "payment" found for row
+DETAIL:  Partition key of the failing row contains (payment_date) = (2026-12-23 11:48:20.098282+00).
+
+-- Lần 2: CSDL mới sao từ template pagila, vai qa_test, psql trong container qua TCP, ngày 2026-12-23
+BEGIN
+                           last_partition_bound                           
+--------------------------------------------------------------------------
+ FOR VALUES FROM ('2026-07-01 00:00:00+00') TO ('2026-08-01 00:00:00+00')
+(1 row)
+
+ROLLBACK
+BEGIN
+ROLLBACK
+psql:<stdin>:7: ERROR:  no partition of relation "payment" found for row
+DETAIL:  Partition key of the failing row contains (payment_date) = (2026-08-01 00:00:00+00).
+psql:<stdin>:10: ERROR:  no partition of relation "payment" found for row
+DETAIL:  Partition key of the failing row contains (payment_date) = (2026-12-23 11:48:20.728197+00).
+

@@ -1,0 +1,36 @@
+-- Lần 1: CSDL mới sao từ template pagila, vai qa_test, psql trong container qua TCP, ngày 2026-12-23
+ overlapping_pairs 
+-------------------
+              2908
+(1 row)
+
+ copies_with_two_open 
+----------------------
+                    3
+(1 row)
+
+ rental_id | other_rental_id | inventory_id 
+-----------+-----------------+--------------
+         8 |           14137 |         2346
+        71 |           13295 |         2408
+       126 |           11496 |         2047
+(3 rows)
+
+-- Lần 2: CSDL mới sao từ template pagila, vai qa_test, psql trong container qua TCP, ngày 2026-12-23
+ overlapping_pairs 
+-------------------
+              2908
+(1 row)
+
+ copies_with_two_open 
+----------------------
+                    3
+(1 row)
+
+ rental_id | other_rental_id | inventory_id 
+-----------+-----------------+--------------
+         8 |           14137 |         2346
+        71 |           13295 |         2408
+       126 |           11496 |         2047
+(3 rows)
+
