@@ -1,0 +1,123 @@
+# Checks of a database project on its own PostgreSQL service (the database belongs to the project, not to another
+# system): packages with hashes, unit tests, checkers, sample data loaded from the pinned URLs, database guards, a draft
+# run of every feature of qa-runs/ compared with its latest official run (scripts/compare_draft.py), and the RTM of
+# every feature with official results built again and compared with
+# the committed rtm.md (tooling-database-sql.md section 4). Official runs happen locally after the human gates: CI has
+# no gate approval and no committed-state check of its own, so a CI run is a draft and never enters the RTM.
+# The service image is pinned by digest. It starts with POSTGRES_HOST_AUTH_METHOD=trust (no password to store); the
+# first step sets random passwords for postgres and switches TCP connections to scram-sha-256, so a test cannot open a
+# superuser connection without the password, which run_tests.py never hands to pytest (as on a local machine).
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: pgvector/pgvector@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d # 1.0.0-pg18 (PostgreSQL 18.7)
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      QA_DB_HOST: 127.0.0.1
+      QA_DB_PORT: "55432"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Cài gói (có hash)
+        run: python -m pip install --require-hashes -r requirements-lock.txt
+      - name: Container của CSDL, mật khẩu ngẫu nhiên
+        # psql of db/load_snapshot.py runs inside the service container (docker exec, local socket, still trusted)
+        env:
+          CID: ${{ job.services.postgres.id }}
+        run: |
+          admin="$(openssl rand -hex 24)"; test="$(openssl rand -hex 24)"
+          echo "::add-mask::$admin"; echo "::add-mask::$test"
+          docker exec "$CID" psql -X -q -v ON_ERROR_STOP=1 -U postgres -c "alter role postgres password '$admin'"
+          docker exec "$CID" sh -c 'sed -i -E "s/^(host.*)trust$/\1scram-sha-256/" "$PGDATA/pg_hba.conf"'
+          docker exec "$CID" psql -X -q -v ON_ERROR_STOP=1 -U postgres -c "select pg_reload_conf()"
+          {
+            echo "QA_DB_CONTAINER=$CID"
+            echo "QA_DB_ADMIN_PASSWORD=$admin"
+            echo "QA_DB_TEST_PASSWORD=$test"
+          } >> "$GITHUB_ENV"
+      - id: sql
+        name: check_sql
+        run: python scripts/check_sql.py
+      - id: docs
+        if: always() && steps.sql.conclusion != 'skipped'
+        name: check_docs
+        run: python scripts/check_docs.py
+      - id: load
+        name: Nạp bản chụp
+        run: python db/load_snapshot.py
+      - id: unit
+        if: always() && steps.load.conclusion == 'success'
+        name: Test đơn vị (gồm gác trên CSDL thật)
+        run: QA_REQUIRE_DB=1 python -m pytest tests/unit
+      - id: draft
+        if: always() && steps.load.conclusion == 'success'
+        name: Lần chạy nháp của mọi feature, so với lần chính thức
+        # A feature with official runs: the draft must reproduce the latest valid official run test by test
+        # (compare_draft.py), so open bugs keep their red tests without keeping CI red, and a new failure, a test that
+        # now passes, a lost negative control or an invalid draft still fails the job. Without official runs: the
+        # draft must pass.
+        run: |
+          rc=0
+          for d in qa-runs/*/; do
+            f="$(basename "$d")"
+            code=0; python scripts/run_tests.py "$f" --draft || code=$?
+            if [ -d "$d/run-results" ]; then
+              python scripts/compare_draft.py "$f" || rc=1
+            elif [ "$code" -ne 0 ]; then
+              rc=1
+            fi
+          done
+          exit $rc
+      - id: rtm
+        if: always()
+        name: RTM sinh lại bằng bản đã commit
+        run: |
+          for d in qa-runs/*/; do
+            if [ -d "$d/run-results" ]; then python scripts/build_rtm.py "$(basename "$d")"; fi
+          done
+          git status --porcelain -- qa-runs
+          test -z "$(git status --porcelain -- qa-runs)"
+      - name: Tóm tắt
+        if: always()
+        run: |
+          {
+            echo "| Kiểm | Kết quả |"
+            echo "|---|---|"
+            echo "| check_sql | ${{ steps.sql.outcome }} |"
+            echo "| check_docs | ${{ steps.docs.outcome }} |"
+            echo "| nạp bản chụp | ${{ steps.load.outcome }} |"
+            echo "| test đơn vị | ${{ steps.unit.outcome }} |"
+            echo "| lần chạy nháp mọi feature | ${{ steps.draft.outcome }} |"
+            echo "| RTM khớp bản commit | ${{ steps.rtm.outcome }} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: draft-run
+          path: test-results/db-draft/
+          if-no-files-found: ignore

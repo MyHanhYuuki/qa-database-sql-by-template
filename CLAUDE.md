@@ -41,7 +41,7 @@ Hai file nói khác nhau: theo thứ tự hiệu lực ở `docs/qa-kit/rules-co
 ## Bắt đầu chức năng mới
 - Yêu cầu test mới: chạy tiếp nhận `[0a]` trước; không kết nối CSDL khi `intake.md` chưa có `Chốt HITL #0` (`docs/qa-kit/pipeline-principles-core.md` mục 3.2).
 - Đặt tên `<feature>` theo `docs/qa-kit/pipeline-database-sql.md` mục 7 (`<bộ dữ liệu>-<nhóm bảng hay luồng>`).
-- Số trống tiếp theo: `BUG-08`, `Q22`, migration `003`.
+- Số trống tiếp theo: `BUG-08`, `Q24`, migration `003`.
 - Oracle chỉ từ requirement và câu trả lời `Qn`; số đếm trên dữ liệu mẫu là quan sát `O-xx` (C-09, DB-03).
 
 ## Xử lý phát hiện review, báo tiến độ, tài liệu

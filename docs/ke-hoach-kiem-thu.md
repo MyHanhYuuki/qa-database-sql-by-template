@@ -2,8 +2,8 @@
 
 Kế hoạch kiểm thử cơ sở dữ liệu của luồng thuê và thanh toán trên bộ dữ liệu mẫu Pagila nạp vào PostgreSQL cục bộ, bằng SQL, pytest và psycopg, theo qa-agent-kit topic `database-sql`.
 
-- **Phiên bản**: 1.0 · 2026-12-23
-- **Người duyệt**: chủ đồ án · **Trạng thái**: đã duyệt ngày 2026-12-23 ở HITL #1 (ủy quyền cho orchestrator, Q21 và bảng Cổng ủy quyền của `qa-runs/pagila-rental-payment/q-and-a.md`; PM + QA xác nhận sau đợt)
+- **Phiên bản**: 1.1 · 2026-12-23
+- **Người duyệt**: chủ đồ án · **Trạng thái**: bản 1.0 viết cùng bước 1, 2; bản 1.1 sau review PM (`reviews/pm/20261223-kickoff.md`), duyệt ngày 2026-12-23 theo ủy quyền (Q21, bảng Cổng ủy quyền của `qa-runs/pagila-rental-payment/q-and-a.md`); PM + QA xác nhận sau đợt
 - **Phạm vi**: Pagila DS-01 trên PostgreSQL 18.7, feature `pagila-rental-payment`
 - **Khung**: ISO/IEC/IEEE 29119-3 (mẫu Test Plan), rút gọn; `docs/qa-kit/template-test-plan-core.md`
 - **Liên quan**: `docs/qa-kit/glossary-core.md`, `docs/qa-kit/glossary-database-sql.md` · `docs/he-thong-duoc-test.md`
@@ -19,7 +19,16 @@ Kế hoạch kiểm thử cơ sở dữ liệu của luồng thuê và thanh to�
 - Tính năng: `rental`, `inventory`, `payment` (55 phân vùng), `film_in_stock`, `inventory_held_by_customer`, trigger `last_updated`, migration hạn trả của đồ án.
 - Pagila không có đặc tả nghiệp vụ: requirement là ticket mô phỏng, vai PM trả lời câu hỏi kèm giả định (`q-and-a.md`).
 
+### 2.1 Nguồn gốc quy tắc
+
+- Quy tắc của ticket viết **sau** lần khám phá dữ liệu (O-01 → O-13): khám phá cho biết nên hỏi gì; câu trả lời của vai PM đặt quy tắc, không lấy số đếm làm kỳ vọng.
+- Hai quy tắc có biên lấy từ chính schema, nên là oracle yếu hơn: AC-5 (ngày mở 2022-01-01 trùng phân vùng đầu), AC-6 (999,99 là giới hạn của `numeric(5,2)`); Q23 dùng biên phân vùng 2026-07 / 2026-08 làm giá trị đầu vào. Kỳ vọng ở các biên đó vẫn từ câu trả lời của vai PM.
+- Mọi bug của đồ án là "lệch so với ticket mô phỏng", không phải lỗi được tác giả Pagila công nhận; đồ án không báo ngược về dự án gốc.
+- Migration được test (001, 002) và bất biến INV-06 cùng do orchestrator viết: không có vai phát triển độc lập. Giảm rủi ro bằng đối chứng âm của INV-06 và truy vấn kỳ vọng viết theo câu chữ của AC-11, không theo SQL của migration; giới hạn này ghi ở báo cáo hoàn tất.
+
 ## 3. Phân tích rủi ro và chiến lược theo tính năng
+
+Thang: khả năng và ảnh hưởng Thấp / Trung bình / Cao; mức = ô cao hơn của hai, Cao khi cả hai từ Trung bình trở lên và một là Cao.
 
 | Rủi ro sản phẩm | Khả năng | Ảnh hưởng | Mức | Chiến lược |
 |---|---|---|---|---|
@@ -51,18 +60,33 @@ Kế hoạch kiểm thử cơ sở dữ liệu của luồng thuê và thanh to�
 | Medium | Sai dữ liệu không liên quan tiền, có cách tránh |
 | Low | Sai nhỏ, không ảnh hưởng quyết định |
 
-- Priority do chủ đồ án đặt (đợt này: orchestrator theo ủy quyền), tách khỏi severity. Dữ liệu mẫu không có đội sửa: bug giữ `Deferred` có quyết định ở HITL #3 (pipeline mục 9).
+| Priority | Nghĩa |
+|---|---|
+| P1 | Sửa trước khi dùng luồng cho tiền thật |
+| P2 | Sửa trong đợt tới |
+| P3 | Khi có thời gian |
+
+- Priority do chủ đồ án đặt (đợt này: orchestrator theo ủy quyền), tách khỏi severity.
+- **Bug đã biết, giữ test đỏ**: dữ liệu mẫu không có đội sửa, bug giữ `Deferred` có quyết định ở HITL #3 (pipeline mục 9); test của bug không bị đánh dấu `xfail` hay bỏ, vẫn đỏ ở mọi lần chạy.
+- **Tái hiện độc lập**: mỗi bug có `repro.sql` viết tay, khác code test, chạy ≥ 2 lần trên CSDL mới sao từ template (DB-21).
 - Vi phạm của bản chụp là `data-issue`, ghi thành bug chất lượng dữ liệu, không sửa bản chụp.
 
 ### 5.2 Cỡ mẫu và số lần lặp
 
 - Test đồng thời: N = 20 mỗi kịch bản, định trước, báo x/N (DB-06).
-- Một lần chạy chính thức; không chạy lại để lấy lần đẹp (executor-sql).
+- Một lần chạy chính thức hợp lệ cho mỗi `code_hash`; không chạy lại để lấy lần đẹp (executor-sql). Lần chạy không hợp lệ (`run-error`, `invalid-*`) không chấm test nào: xử lý nguyên nhân rồi chạy lần mới; mọi lần đều giữ trong `run-results/` và `triage.md`.
+
+### 5.3 CI
+
+- CI dựng PostgreSQL service ghim digest, nạp bản chụp, chạy test đơn vị, máy kiểm, lần nháp của mọi feature và sinh lại RTM (quyết định chủ kit 42).
+- "CI xanh" nghĩa là: lần nháp trên CI tái hiện lần chính thức hợp lệ mới nhất từng test (cùng kết cục, cùng chỗ hỏng, còn đủ đối chứng âm; `scripts/compare_draft.py`), RTM sinh lại khớp bản commit, Gitleaks sạch. CI không xanh vì test được nới. Giới hạn: chỗ hỏng so ở mức `file:dòng: ngoại lệ`; hai lỗi khác nhau trong cùng một câu `assert` không phân biệt được (review S-08).
+- Thứ tự commit: test và script CI commit trước, lần chạy chính thức chạy trên commit đó, kết quả commit tiếp; hai commit đẩy cùng lúc, nên lần CI đầu đã có `run-results/`. Lần CI đầu là một bước kiểm chứng: đỏ thì sửa nguyên nhân, không nới kiểm.
 
 ## 6. Môi trường và dữ liệu test
 
 - PostgreSQL 18.7 + pgvector, ảnh ghim digest, cổng `127.0.0.1:55432`; Python 3.12, pytest 9.2.0, psycopg 3.3.10 (khoá hash).
 - Dữ liệu: DS-01 tải theo URL ghim, kiểm SHA-256; không commit.
+- Ngân sách: nạp khoảng 15 s; một lần chạy (nháp hay chính thức) khoảng 1 phút; tối đa 2 lần nháp mỗi TC ở bước 3.
 
 ### 6.1 Giới hạn tác động lên hệ thống được test
 
@@ -70,9 +94,10 @@ Kế hoạch kiểm thử cơ sở dữ liệu của luồng thuê và thanh to�
 
 ## 7. Tiêu chí bắt đầu, kết thúc, tạm dừng
 
-- **Bắt đầu lần chạy chính thức**: ba nhãn cổng đã điền; `check_sql.py`, `check_docs.py` 0 lỗi; mọi đối chứng âm đã đỏ ở lần nháp; baseline nháp khớp; review bước 3 không còn Nghiêm trọng / Lớn.
-- **Kết thúc**: định nghĩa xong nhóm 1 của `docs/qa-kit/pipeline-database-sql.md` mục 11; RTM sinh từ lần chính thức; báo cáo hoàn tất có bảng phủ và "Cải tiến trong tương lai"; CI xanh.
-- **Tạm dừng**: baseline lệch, `env-issue`, template bẩn: xử lý nguyên nhân rồi chạy lần mới.
+- **Bắt đầu lần chạy chính thức**: ba nhãn cổng đã điền; `check_sql.py`, `check_docs.py` 0 lỗi; test đơn vị đạt với CSDL; mọi đối chứng âm đã đỏ ở lần nháp; baseline nháp khớp; `reviews/review-script-gen.md` không còn Nghiêm trọng / Lớn; file quyết định lần chạy đã commit; container chạy đúng digest, bản chụp khớp SHA-256 (script kiểm lúc chạy).
+- **Kết thúc** (nhóm 1 của `docs/qa-kit/pipeline-database-sql.md` mục 11): tài liệu của mọi bước và review có mặt, máy kiểm 0 lỗi; mọi `INV-nn` có truy vấn, kỳ vọng và đối chứng âm đã đỏ; lần chính thức hợp lệ, baseline sau bằng trước, số test khớp số TC; thao tác bị từ chối có bước đọc lại; x/N với N đã duyệt; quét riêng tư sạch; cổng ủy quyền có ngày xác nhận hay nêu ở "Cần người duyệt quyết". Bug `Deferred` không chặn việc đóng đợt nhưng cần quyết định HITL #3 có ngày. Nhóm 2 (sẵn sàng phát hành): không áp dụng, dữ liệu mẫu không phát hành.
+- **Tạm dừng**: baseline lệch, `env-issue`, template bẩn; tải bản chụp lỗi hay SHA-256 khác; không kéo được ảnh theo digest; cổng 55432 bị chiếm; phiên làm việc đứt hay hết hạn mức của công cụ AI.
+- **Chạy lại sau tạm dừng**: nguyên nhân đã ghi ở `triage.md`; `load_snapshot.py` nạp lại khớp bản ghim; lần nháp hợp lệ; rồi lần chính thức mới (lần cũ vẫn giữ).
 
 ## 8. Lịch và sản phẩm bàn giao
 
@@ -94,6 +119,8 @@ Kế hoạch kiểm thử cơ sở dữ liệu của luồng thuê và thanh to�
 | Bug, severity | A | R | R (bug-reporter) | C |
 | Commit, push | A | R | – | C |
 
+- Vai "A" của chủ đồ án ở các dòng trên đợt này do orchestrator giữ theo ủy quyền (mục 10).
+
 ## 10. Giao tiếp và điểm duyệt (HITL)
 
 | Điểm duyệt | Sau bước | Đầu vào | Người quyết | Đầu ra |
@@ -104,13 +131,20 @@ Kế hoạch kiểm thử cơ sở dữ liệu của luồng thuê và thanh to�
 | HITL #3 | `[4]` | `triage.md` | orchestrator theo ủy quyền | "Quyết định HITL #3" |
 
 - Mọi quyết định ủy quyền ghi ở bảng "Cổng ủy quyền" của `q-and-a.md`; project-manager và qa-reviewer xác nhận sau đợt; chủ đồ án điền ngày xác nhận.
+- **Giới hạn ủy quyền**: orchestrator không tự quyết: chấp nhận rủi ro thay chủ đồ án ngoài quyết định `Deferred` của dữ liệu mẫu; sửa bản chụp; đổi AC sau HITL #1 mà không qua HITL thu nhỏ; công bố ra ngoài repo. Push lên repo của đồ án theo lời giao việc.
+- Lần chạy chính thức chạy theo ủy quyền trước khi chủ đồ án xác nhận (review PM-01 đề nghị xác nhận trước): lời giao việc ủy quyền cả HITL #0 → #3 và cho xác nhận sau đợt; nếu chủ đồ án đổi câu trả lời, lần chính thức mới chạy theo rủi ro ở mục 11.
 
 ## 11. Rủi ro dự án và cách xử lý
 
 | Rủi ro | Dấu hiệu | Cách xử lý | Chủ rủi ro |
 |---|---|---|---|
 | Oracle suy từ dữ liệu mẫu | Bất biến chỉ có nguồn là số đếm | Mọi số đếm thành `O-xx` và câu hỏi; review test-design kiểm C-09 | orchestrator |
-| Người trả lời câu hỏi cũng là tác giả đề xuất (ủy quyền) | Mọi câu trả lời "Đồng ý đề xuất" | Câu ảnh hưởng lớn nêu riêng để PM, QA, chủ đồ án xác nhận | chủ đồ án |
+| Chủ đồ án đổi câu trả lời đã ủy quyền, hay quá hạn 2026-12-30 chưa xác nhận | Câu Q1, Q8, Q11, Q12, Q19, Q22 bị sửa; cột ngày xác nhận còn trống sau hạn | Sửa AC, TC theo HITL #2 thu nhỏ, chạy lần chính thức mới; quá hạn thì nêu ở "Cần người duyệt quyết" | chủ đồ án |
+| Bản chụp hay ảnh không tải được nữa | Tải lỗi, digest không kéo được | Tạm dừng; ghim bản mới qua HITL #0 bổ sung | orchestrator |
+| CI khác lần chạy ở máy | `compare_draft.py` báo khác | Tìm nguyên nhân (hệ điều hành, thời gian), không nới so sánh | orchestrator |
+| Kết quả đồng thời khác theo môi trường | x/N khác giữa máy và CI | Thứ tự thao tác cố định trong test; ghi x/N cả hai nơi | orchestrator |
+| Severity bị thổi phồng, testware hỏng bị tính là bug | Bug không tái hiện bằng `repro.sql` viết tay | Tái hiện độc lập ≥ 2 lần trước khi ghi bug (DB-21); review bước 6 | orchestrator |
+| Hết hạn mức của công cụ AI giữa đợt | Phiên đứt | Trạng thái ở log tiến độ và `ai-log.md`; chạy tiếp theo bảng chạy tiếp của pipeline | orchestrator |
 | Bản chụp vi phạm bất biến nên test đỏ vì dữ liệu | `InvariantViolated` ở lần nháp | Tách đối chứng âm (dữ liệu sửa tạm) và kiểm trên dữ liệu gốc; nhãn `data-issue` | orchestrator |
 | CI luôn đỏ vì bug đang mở | Lần nháp trên CI thoát 1 | CI so lần nháp với lần chính thức từng test (`scripts/compare_draft.py`) | orchestrator |
 | Rollback lọt, dọn sót | Baseline lệch | Lần chạy không hợp lệ, xử lý nguyên nhân, chạy lần mới (DB-17) | orchestrator |
@@ -118,12 +152,15 @@ Kế hoạch kiểm thử cơ sở dữ liệu của luồng thuê và thanh to�
 
 ## 12. Câu hỏi mở và giả định
 
-- Không còn câu hỏi mở; Q1 → Q23 ở `qa-runs/pagila-rental-payment/q-and-a.md` đã trả lời.
+| Câu | Trạng thái | Chờ |
+|---|---|---|
+| Q1, Q8, Q11, Q12, Q19, Q22 | Đã trả lời theo ủy quyền | Xác nhận của chủ đồ án (ảnh hưởng lớn tới kết luận) |
+| Q2 → Q7, Q9, Q10, Q13 → Q18, Q20, Q21, Q23 | Đã trả lời theo ủy quyền | Xác nhận chung sau đợt |
 - Giả định: requirement là bản mô phỏng; "bug" là lệch so với ticket đó, không phải lỗi được tác giả Pagila công nhận.
 
 ## Ghi chú
 
-- Thời điểm viết: trước lần chạy chính thức (2026-12-23).
+- Thời điểm viết: bản 1.0 cùng bước 1, 2 (khi test case đã có); bản 1.1 sau review PM, trước lần chạy chính thức.
 
 ## Phụ lục: biên bản họp khởi động (phiên chat tương đương, 2026-12-23)
 
@@ -139,3 +176,4 @@ Kế hoạch kiểm thử cơ sở dữ liệu của luồng thuê và thanh to�
 | Ngày | Phiên bản | Thay đổi | Lý do |
 |---|---|---|---|
 | 2026-12-23 | 1.0 | Tạo kế hoạch | CK-KICKOFF-14 |
+| 2026-12-23 | 1.1 | Nguồn gốc quy tắc (2.1), thang rủi ro, priority, bug đã biết, tái hiện độc lập, CI (5.3), ngân sách, tiêu chí bắt đầu / kết thúc / tạm dừng / chạy lại, thêm 6 rủi ro, câu chờ xác nhận | Review PM PM-03 → PM-12 |

@@ -67,12 +67,12 @@ Mọi số đếm dưới đây là quan sát, không phải oracle (C-09; DB-03
 | Thanh toán mồ côi, âm, sai khách, sai ngày (tiền sai) | Cao × cao (6/55 phân vùng có khoá ngoại, không `CHECK`) | Biên, phân vùng tương đương, đối soát kèm đối chứng âm |
 | Không ghi được thanh toán ở ngày hiện tại | Cao × cao (phân vùng hết 2026-07) | Biên ngày theo phân vùng |
 | Hàm tồn kho trả sai | Trung bình × cao | Oracle độc lập trên nhiều phim, chuyển trạng thái |
-| `last_update` không phản ánh lần sửa cuối | Thấp × trung bình | Bảng quyết định 5 luật |
+| `last_update` không phản ánh lần sửa cuối | Thấp × trung bình | Bảng quyết định 7 luật |
 | Migration làm mất, sai dữ liệu hay khoá bảng lâu | Trung bình × cao | Lên / xuống / lên, băm, `lock_timeout` |
 
 ## 6. Câu hỏi
 
-Q1 → Q21 ở `q-and-a.md`; câu trả lời của vai PM là nguồn của bất biến INV-01 → INV-06 (`casebook.md`).
+Q1 → Q23 ở `q-and-a.md`; câu trả lời của vai PM là nguồn của bất biến INV-01 → INV-06 (`casebook.md`).
 
 ## Lịch sử thay đổi
 
