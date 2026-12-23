@@ -1,30 +1,62 @@
 -- Lần 1: CSDL mới sao từ template pagila, vai qa_test, psql trong container qua TCP, ngày 2026-12-23
-BEGIN
-                           last_partition_bound                           
---------------------------------------------------------------------------
- FOR VALUES FROM ('2026-07-01 00:00:00+00') TO ('2026-08-01 00:00:00+00')
+                                                       server                                                       |       database        |  role   
+--------------------------------------------------------------------------------------------------------------------+-----------------------+---------
+ PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit | qa_tmp_repro_77476371 | qa_test
 (1 row)
 
+ no_default_partition 
+----------------------
+ t
+(1 row)
+
+     relname      |                                  bound                                   
+------------------+--------------------------------------------------------------------------
+ payment_p2026_07 | FOR VALUES FROM ('2026-07-01 00:00:00+00') TO ('2026-08-01 00:00:00+00')
+(1 row)
+
+BEGIN
 ROLLBACK
 BEGIN
 ROLLBACK
-psql:<stdin>:7: ERROR:  no partition of relation "payment" found for row
+psql:<stdin>:11: ERROR:  23514: no partition of relation "payment" found for row
 DETAIL:  Partition key of the failing row contains (payment_date) = (2026-08-01 00:00:00+00).
-psql:<stdin>:10: ERROR:  no partition of relation "payment" found for row
-DETAIL:  Partition key of the failing row contains (payment_date) = (2026-12-23 11:48:20.098282+00).
+SCHEMA NAME:  public
+TABLE NAME:  payment
+LOCATION:  ExecFindPartition, execPartition.c:328
+psql:<stdin>:14: ERROR:  23514: no partition of relation "payment" found for row
+DETAIL:  Partition key of the failing row contains (payment_date) = (2026-12-23 12:01:10.710279+00).
+SCHEMA NAME:  public
+TABLE NAME:  payment
+LOCATION:  ExecFindPartition, execPartition.c:328
 
 -- Lần 2: CSDL mới sao từ template pagila, vai qa_test, psql trong container qua TCP, ngày 2026-12-23
-BEGIN
-                           last_partition_bound                           
---------------------------------------------------------------------------
- FOR VALUES FROM ('2026-07-01 00:00:00+00') TO ('2026-08-01 00:00:00+00')
+                                                       server                                                       |       database        |  role   
+--------------------------------------------------------------------------------------------------------------------+-----------------------+---------
+ PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit | qa_tmp_repro_531eeed0 | qa_test
 (1 row)
 
+ no_default_partition 
+----------------------
+ t
+(1 row)
+
+     relname      |                                  bound                                   
+------------------+--------------------------------------------------------------------------
+ payment_p2026_07 | FOR VALUES FROM ('2026-07-01 00:00:00+00') TO ('2026-08-01 00:00:00+00')
+(1 row)
+
+BEGIN
 ROLLBACK
 BEGIN
 ROLLBACK
-psql:<stdin>:7: ERROR:  no partition of relation "payment" found for row
+psql:<stdin>:11: ERROR:  23514: no partition of relation "payment" found for row
 DETAIL:  Partition key of the failing row contains (payment_date) = (2026-08-01 00:00:00+00).
-psql:<stdin>:10: ERROR:  no partition of relation "payment" found for row
-DETAIL:  Partition key of the failing row contains (payment_date) = (2026-12-23 11:48:20.728197+00).
+SCHEMA NAME:  public
+TABLE NAME:  payment
+LOCATION:  ExecFindPartition, execPartition.c:328
+psql:<stdin>:14: ERROR:  23514: no partition of relation "payment" found for row
+DETAIL:  Partition key of the failing row contains (payment_date) = (2026-12-23 12:01:11.899312+00).
+SCHEMA NAME:  public
+TABLE NAME:  payment
+LOCATION:  ExecFindPartition, execPartition.c:328
 

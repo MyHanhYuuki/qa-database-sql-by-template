@@ -1,29 +1,49 @@
 -- Lần 1: CSDL mới sao từ template pagila, vai qa_test, psql trong container qua TCP, ngày 2026-12-23
+                                                       server                                                       |       database        |  role   
+--------------------------------------------------------------------------------------------------------------------+-----------------------+---------
+ PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit | qa_tmp_repro_baa2b0b1 | qa_test
+(1 row)
+
 BEGIN
+ negative_payments_before 
+--------------------------
+                        0
+(1 row)
+
  payment_id | amount 
 ------------+--------
      102095 |  -5.00
 (1 row)
 
 INSERT 0 1
- negative_payments 
--------------------
-                 1
+ negative_payments_after 
+-------------------------
+                       1
 (1 row)
 
 ROLLBACK
 
 -- Lần 2: CSDL mới sao từ template pagila, vai qa_test, psql trong container qua TCP, ngày 2026-12-23
+                                                       server                                                       |       database        |  role   
+--------------------------------------------------------------------------------------------------------------------+-----------------------+---------
+ PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit | qa_tmp_repro_6db9203c | qa_test
+(1 row)
+
 BEGIN
+ negative_payments_before 
+--------------------------
+                        0
+(1 row)
+
  payment_id | amount 
 ------------+--------
      102095 |  -5.00
 (1 row)
 
 INSERT 0 1
- negative_payments 
--------------------
-                 1
+ negative_payments_after 
+-------------------------
+                       1
 (1 row)
 
 ROLLBACK

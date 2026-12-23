@@ -1,48 +1,78 @@
 -- Lần 1: CSDL mới sao từ template pagila, vai qa_test, psql trong container qua TCP, ngày 2026-12-23
-BEGIN
-    partition     | fks 
-------------------+-----
- payment_p2022_01 |   3
- payment_p2022_02 |   3
- payment_p2022_03 |   3
- payment_p2022_04 |   3
- payment_p2022_05 |   3
- payment_p2022_06 |   3
-(6 rows)
+                                                       server                                                       |       database        |  role   
+--------------------------------------------------------------------------------------------------------------------+-----------------------+---------
+ PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit | qa_tmp_repro_1ba557a9 | qa_test
+(1 row)
 
+ partitions | with_fk 
+------------+---------
+         55 |       6
+(1 row)
+
+ parent_fks 
+------------
+          0
+(1 row)
+
+BEGIN
 ROLLBACK
 BEGIN
-    partition     | rental_id 
-------------------+-----------
- payment_p2025_11 |     92559
+    partition     | rental_id | customer_id 
+------------------+-----------+-------------
+ payment_p2025_11 |     92559 |          10
+(1 row)
+
+INSERT 0 1
+    partition     | rental_id | customer_id 
+------------------+-----------+-------------
+ payment_p2025_11 |       100 |        5999
 (1 row)
 
 INSERT 0 1
 ROLLBACK
-psql:<stdin>:9: ERROR:  insert or update on table "payment_p2022_04" violates foreign key constraint "payment_p2022_04_rental_id_fkey"
+psql:<stdin>:13: ERROR:  23503: insert or update on table "payment_p2022_04" violates foreign key constraint "payment_p2022_04_rental_id_fkey"
 DETAIL:  Key (rental_id)=(92559) is not present in table "rental".
+SCHEMA NAME:  public
+TABLE NAME:  payment_p2022_04
+CONSTRAINT NAME:  payment_p2022_04_rental_id_fkey
+LOCATION:  ri_ReportViolation, ri_triggers.c:2826
 
 -- Lần 2: CSDL mới sao từ template pagila, vai qa_test, psql trong container qua TCP, ngày 2026-12-23
-BEGIN
-    partition     | fks 
-------------------+-----
- payment_p2022_01 |   3
- payment_p2022_02 |   3
- payment_p2022_03 |   3
- payment_p2022_04 |   3
- payment_p2022_05 |   3
- payment_p2022_06 |   3
-(6 rows)
+                                                       server                                                       |       database        |  role   
+--------------------------------------------------------------------------------------------------------------------+-----------------------+---------
+ PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit | qa_tmp_repro_015aa228 | qa_test
+(1 row)
 
+ partitions | with_fk 
+------------+---------
+         55 |       6
+(1 row)
+
+ parent_fks 
+------------
+          0
+(1 row)
+
+BEGIN
 ROLLBACK
 BEGIN
-    partition     | rental_id 
-------------------+-----------
- payment_p2025_11 |     92559
+    partition     | rental_id | customer_id 
+------------------+-----------+-------------
+ payment_p2025_11 |     92559 |          10
+(1 row)
+
+INSERT 0 1
+    partition     | rental_id | customer_id 
+------------------+-----------+-------------
+ payment_p2025_11 |       100 |        5999
 (1 row)
 
 INSERT 0 1
 ROLLBACK
-psql:<stdin>:9: ERROR:  insert or update on table "payment_p2022_04" violates foreign key constraint "payment_p2022_04_rental_id_fkey"
+psql:<stdin>:13: ERROR:  23503: insert or update on table "payment_p2022_04" violates foreign key constraint "payment_p2022_04_rental_id_fkey"
 DETAIL:  Key (rental_id)=(92559) is not present in table "rental".
+SCHEMA NAME:  public
+TABLE NAME:  payment_p2022_04
+CONSTRAINT NAME:  payment_p2022_04_rental_id_fkey
+LOCATION:  ri_ReportViolation, ri_triggers.c:2826
 

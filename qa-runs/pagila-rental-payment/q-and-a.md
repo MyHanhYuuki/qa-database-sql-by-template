@@ -52,6 +52,7 @@ Không có câu blocking: đích, bản chụp, vai và người duyệt test ph
 | HITL #0 | orchestrator (agent AI) | Đích `postgresql://127.0.0.1:55432`, bản chụp DS-01, vai `postgres` / `qa_test`, người duyệt test phá huỷ | 2026-12-23 | 2026-12-30 | |
 | HITL #1 | orchestrator (agent AI) | Trả lời Q1 → Q23 với vai PM; duyệt requirement AC-1 → AC-11, bất biến INV-01 → INV-06, kế hoạch test; sau review intake, test-design và lượt sửa | 2026-12-23 | 2026-12-30 | |
 | HITL #2 | orchestrator (agent AI) | Duyệt `test-cases.csv` TC-001 → TC-025, `data-plan.md` (ba lớp, N = 20, test phá huỷ) sau review test-impl và lượt sửa | 2026-12-23 | 2026-12-30 | |
+| HITL #3 | orchestrator (agent AI) | Duyệt 4 `real-bug` (BUG-01 → BUG-04) và 3 `data-issue` (BUG-05 → BUG-07), severity, priority, `Deferred`, không sửa bản chụp (`triage.md` mục 3) | 2026-12-23 | 2026-12-30 | |
 
 Giới hạn đã biết (review D-11, M-13): người trả lời, người duyệt test phá huỷ và tác giả của đề xuất là cùng một vai (orchestrator); các câu ảnh hưởng nhiều nhất tới kết luận (Q1, Q8, Q11, Q12, Q19, Q22) được nêu riêng để project-manager, qa-reviewer và chủ đồ án xác nhận sau đợt.
 
