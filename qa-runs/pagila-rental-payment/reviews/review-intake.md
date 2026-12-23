@@ -70,7 +70,7 @@ Kết luận: Đạt có điều kiện.
 
 | # | Bên sửa xử lý | Ghi chú |
 |---|---|---|
-| I-01 → I-07 | | |
+| I-01 → I-07 | Xem mục \"Xử lý phát hiện\" cuối file | |
 
 ## Xử lý phát hiện (lượt sửa của orchestrator, 2026-12-23)
 

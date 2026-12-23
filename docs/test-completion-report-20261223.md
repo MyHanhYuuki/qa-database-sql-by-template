@@ -3,17 +3,42 @@
 Báo cáo hoàn tất đợt kiểm thử cơ sở dữ liệu luồng thuê và thanh toán của Pagila trên PostgreSQL cục bộ, feature `pagila-rental-payment`.
 
 - **Đợt**: 2026-12-23 · **Lần chạy chính thức**: `run-20261223T114604Z` (commit `fad9a28`)
-- **Người viết**: orchestrator · **Người duyệt**: chủ đồ án (đợt này: theo ủy quyền, PM + QA xác nhận)
-- **Khung**: ISO/IEC/IEEE 29119-3 (Test Completion Report), rút gọn; `docs/qa-kit/template-test-completion-report-core.md`
+- **Người viết**: orchestrator · **Người soát**: qa-reviewer (`reviews/review-completion-20261223.md`), project-manager (`reviews/pm/20261223-closing.md`) · **Người duyệt**: chủ đồ án, chưa duyệt (hạn xác nhận 2026-12-30)
+- **Khung**: `docs/qa-kit/template-test-completion-report-core.md` (theo ISTQB CTFL v4.0.1 mục 5.3.2), rút gọn
 - **Nguồn số liệu**: `qa-runs/pagila-rental-payment/run-results/run-20261223T114604Z.json`, `rtm.md` (sinh bằng `scripts/build_rtm.py`), `triage.md`, `defects.md`
 
 ## Tóm tắt và khuyến nghị (Summary and recommendation)
 
+- **Trạng thái đóng đợt**: tiêu chí kết thúc nhóm 1 đạt 5/6; dòng "cổng ủy quyền có ngày xác nhận" chưa đạt, chờ chủ đồ án (hạn 2026-12-30). Kế hoạch mục 7 cho đóng đợt khi dòng này được nêu ở "Cần người duyệt quyết"; đây là cách hiểu nới hơn tiêu chí của kit, ghi rõ ở đây.
+- **Điều kiện của kết luận**: 4 bug sản phẩm dựa trên câu trả lời Q1, Q8, Q11, Q12 của vai PM theo ủy quyền, chưa có người ngoài xác nhận; chủ đồ án đổi câu nào thì bug liên quan có thể không còn.
 - 25 TC (29 test) chạy một lần chính thức hợp lệ: 21 test đạt, 8 đỏ; baseline sau bằng trước; 6/11 AC đạt.
-- Hai function tồn kho, trigger `last_updated`, thuê và trả tiền trong một giao dịch, quyền của vai ứng dụng và migration hạn trả hai pha đều đạt.
+- Hai function tồn kho, trigger `last_updated`, quyền của vai ứng dụng và migration hạn trả hai pha đều đạt. AC-9 (thuê và trả tiền một giao dịch) đạt, nhưng TC-020 chỉ kiểm hành vi giao dịch của engine, Pagila không có function thuê.
 - Bốn bug sản phẩm, đều High, so với ticket mô phỏng: CSDL không chặn lượt thuê mở thứ hai trên cùng bản đĩa (0/20 ở hai phiên đồng thời); 49/55 phân vùng thanh toán thiếu khoá ngoại; không có phân vùng cho thanh toán từ 2026-08-01, nên thanh toán ở ngày hiện tại bị từ chối; số tiền âm được ghi.
-- Ba bug chất lượng dữ liệu của bản chụp: 2 908 cặp lượt thuê chồng thời gian (Medium), 5 thanh toán sai khách (High), 14 665 thanh toán sớm hơn ngày thuê (Medium).
-- **Khuyến nghị**: luồng chưa dùng được cho tiền thật khi chưa có ba ràng buộc (BUG-01, BUG-02, BUG-04) và việc tạo phân vùng định kỳ (BUG-03). Với mục đích học của đồ án: đóng đợt, bug giữ `Deferred`.
+- Ba bug chất lượng dữ liệu của bản chụp: 2 908 cặp lượt thuê chồng thời gian (Medium), 5 thanh toán sai khách (Critical theo kế hoạch 5.1: tiền đã ghi sai), 14 665 thanh toán sớm hơn ngày thuê (Medium).
+- **Khuyến nghị**: nếu luồng này là luồng thật, nó chưa đủ cho tiền thật khi chưa có ba ràng buộc (BUG-01, BUG-02, BUG-04) và việc tạo phân vùng định kỳ (BUG-03). Với mục đích học của đồ án: đóng đợt khi chủ đồ án xác nhận, bug giữ `Deferred`.
+
+### Tiêu chí kết thúc
+
+| Tiêu chí (nhóm 1, pipeline mục 11) | Mục tiêu | Thực tế | Đạt |
+|---|---|---|---|
+| Tài liệu của mọi bước, review, máy kiểm | Đủ; `check_docs`, `check_sql` 0 lỗi | Đủ; 0 lỗi | Đạt |
+| Bất biến có truy vấn, kỳ vọng, đối chứng âm đỏ | 6/6 | 6/6 | Đạt |
+| Test cô lập, engine đích, hồ sơ lần chạy | Có | Có (digest, SHA-256, commit, `code_hash`) | Đạt |
+| Thao tác bị từ chối có bước đọc lại | Mọi TC có thao tác bị từ chối | Có | Đạt |
+| Lần chính thức hợp lệ, baseline, số test khớp TC, RTM | Có | Hợp lệ, baseline =, 29 test / 25 TC, RTM sinh bằng script | Đạt |
+| x/N với N đã duyệt; quét riêng tư; cổng ủy quyền có ngày xác nhận | Có | x/N và quét đạt; ngày xác nhận của chủ đồ án còn trống | Không đạt |
+| Nhóm 2 (sẵn sàng phát hành) | – | Không áp dụng: dữ liệu mẫu không phát hành | – |
+
+### Bảng kết quả
+
+| Số đo | Giá trị |
+|---|---|
+| TC đạt / đỏ | 17 / 8 (trên 25) |
+| Test đạt / đỏ | 21 / 8 (trên 29) |
+| Kết quả bất ngờ (đỏ ngoài ứng viên đã nêu ở lần nháp) | 0 |
+| Test chập chờn | 0 (không có nhãn `flaky`; x/N giống nhau ở 5 lần nháp, lần chính thức và CI) |
+| AC có TC / AC đạt | 11/11 / 6/11 |
+| Thời gian lần chính thức | 39 s |
 
 ## Bảng tương đương môi trường
 
@@ -48,6 +73,7 @@ Lý do của ô "–": `spec-review.md` mục 4.
 
 ## 2. Môi trường (Environment)
 
+- Bản công khai để tham khảo: https://github.com/devrimgunduz/pagila (PostgreSQL License); chi tiết ở `docs/he-thong-duoc-test.md`.
 - Mỗi lần chạy sao template thành một CSDL dùng một lần, đếm baseline (số dòng, băm nội dung mỗi bảng, dấu vân tay danh mục) trước và sau; test đồng thời và migration dùng CSDL dùng một lần riêng.
 - Lần chính thức: commit sạch, container đúng digest, bản chụp đúng SHA-256 (script kiểm trước khi kết nối).
 
@@ -83,8 +109,10 @@ Lý do của ô "–": `spec-review.md` mục 4.
 
 | Severity | P1 | P2 | P3 | Tổng |
 |---|---|---|---|---|
-| High | BUG-01, BUG-02, BUG-03 | BUG-04 | BUG-06 | 5 |
+| Critical | | | BUG-06 | 1 |
+| High | BUG-01, BUG-02, BUG-03, BUG-04 | | | 4 |
 | Medium | | BUG-05 | BUG-07 | 2 |
+| Low | | | | 0 |
 
 - Lý do từng severity và priority: `defects.md`. RTM sinh bằng script không có cột bug; liên kết bug → AC → TC ở `defects.md`.
 
@@ -102,10 +130,15 @@ Lý do của ô "–": `spec-review.md` mục 4.
 - **Bước 0 trước `intake.md`**: môi trường được dựng trước khi viết phiếu tiếp nhận vì đích đã có trong lời giao việc (`docs/ai-log.md` #1).
 - **Migration do cùng orchestrator viết** cùng AC-11 và INV-06, không có vai phát triển độc lập; giảm bằng đối chứng âm và truy vấn kỳ vọng viết theo câu chữ của AC.
 - **Oracle yếu ở biên lấy từ schema**: AC-5 (ngày mở), AC-6 (999,99), biên phân vùng của TC-013 (kế hoạch mục 2.1).
-- **Lần nháp và kết quả**: 4 lần nháp của feature trước lần chính thức, 1 lần sau để kiểm `compare_draft.py` (1 lỗi script ở TC-023, sửa trong giới hạn 2 vòng); 1 lần chính thức, không chạy lại.
-- **Không có lượt soát độc lập thứ hai** cho bước 1, 2; bước 3 có hai lượt.
+- **Lần nháp và kết quả**: 4 lần nháp của feature trước lần chính thức và 1 lần sau (kiểm `compare_draft.py`, `triage.md` mục 1); lỗi script của TC-023 ở lần nháp thứ 2, sửa ở lần thứ 3 (vòng 1/2 của TC đó). Giới hạn "tối đa 2 lần nháp mỗi TC" hiểu là 2 vòng sửa mỗi TC; cả feature chạy 4 lần nháp vì các lần sau do lượt sửa theo review, không phải chạy lại để lấy lần đẹp. 1 lần chính thức, không chạy lại.
+- **Không có lượt soát độc lập thứ hai** cho bước `[0a]`, 1, 2 và 6 (lượt sửa do orchestrator tự kiểm, review cuối kiểm lại các phát hiện chính); bước 3 có hai lượt.
+- **Bước 0, ca kiểm âm của bản chụp**: sửa một byte của file đã tải thì `load_snapshot.py` xoá file và tải lại, không dừng như mô tả của pipeline; không nạp dữ liệu sai, nhưng ca kiểm âm như mô tả không đỏ. Ca checksum sai có trong test đơn vị của script (`docs/ai-log.md` #1).
+- **Tiêu chí kết thúc nới hơn kit**: xem mục "Tiêu chí kết thúc".
+- **Ngân sách thực tế**: nạp 15 s; 5 lần nháp khoảng 1 phút mỗi lần; lần chính thức 39 s; CI 75 s; mức dùng công cụ AI không đo trong đồ án.
 
 ## 7. Bài học (Lessons learned)
+
+Chi tiết từng bài học: `docs/ai-log.md` #2, #5 → #7.
 
 - Bản chụp vi phạm bất biến làm `neg` dừng ở bước 1: tách thành đối chứng âm trên dữ liệu sửa tạm trong savepoint, rồi kiểm dữ liệu gốc.
 - CI chạy nháp mọi feature sẽ luôn đỏ khi có bug đang mở: so lần nháp với lần chính thức từng test (`scripts/compare_draft.py`) thay vì nới test.
@@ -114,19 +147,22 @@ Lý do của ô "–": `spec-review.md` mục 4.
 
 ## 8. Khuyến nghị (Recommendation)
 
-- Đóng đợt với 4 bug sản phẩm High và 3 bug chất lượng dữ liệu, đều `Deferred`.
+- Đóng đợt với 4 bug sản phẩm High và 3 bug chất lượng dữ liệu, đều `Deferred`, sau khi chủ đồ án xác nhận.
+- **Đợt sau**: test lại khi có bản sửa của BUG-01 → BUG-04; ràng buộc loại trừ cho lượt đã trả (Q22).
 - Nếu luồng dùng cho tiền thật: thêm chỉ mục duy nhất một phần cho lượt mở, khoá ngoại và `CHECK` trên bảng cha `payment`, việc tạo phân vùng định kỳ; xử lý dữ liệu đã hỏng (BUG-05 → BUG-07) là quyết định riêng của chủ dữ liệu.
 
 ## 9. Cải tiến trong tương lai (Future improvements)
 
-| Việc | Lý do |
-|---|---|
-| Ràng buộc loại trừ trên khoảng thời gian thuê (chồng của lượt đã trả) | Q22 để ngoài phạm vi |
-| Test lại sau bản sửa của BUG-01 → BUG-04, đổi câu phá của INV-02, INV-05 | Câu phá hiện dựa vào ràng buộc thiếu |
-| Trạng thái khách (`active` / `activebool`), phí trễ hạn, `get_customer_balance` | Ngoài phạm vi đợt này (Q4, Q20) |
-| Chạy CI ở SERIALIZABLE cho toàn bộ luồng thuê | TC-008 cho thấy mức này chặn được trùng lượt mở |
-| `EXPLAIN` cho truy vấn đối soát trên dữ liệu lớn hơn | INV-02 dạng cũ mất 33 s |
-| Vai phát triển độc lập viết migration | Giới hạn ở mục 6 |
+Sắp theo rủi ro, cao trước.
+
+| Việc | Lý do | Điều kiện trước khi làm | Ước lượng |
+|---|---|---|---|
+| Test lại sau bản sửa của BUG-01 → BUG-04, đổi câu phá của INV-02, INV-05 | Câu phá hiện dựa vào ràng buộc thiếu | Có bản sửa (migration của đồ án hay bản Pagila mới) | 1 lần nháp, 1 lần chính thức |
+| Ràng buộc loại trừ trên khoảng thời gian thuê (chồng của lượt đã trả) | Q22 để ngoài phạm vi | Xử lý dữ liệu của BUG-05 | 2–3 TC |
+| Vai phát triển độc lập viết migration | Giới hạn ở mục 6 | Có vai thứ hai | – |
+| Trạng thái khách (`active` / `activebool`), phí trễ hạn, `get_customer_balance` | Ngoài phạm vi đợt này (Q4, Q20) | Câu hỏi requirement mới | Một feature |
+| Luồng thuê chạy ở SERIALIZABLE | TC-008 cho thấy mức này chặn được trùng lượt mở | Quyết định của chủ đồ án | 1–2 TC |
+| `EXPLAIN` cho truy vấn đối soát trên dữ liệu lớn hơn | INV-02 dạng cũ mất 33 s | Bản chụp lớn hơn | Nhỏ |
 
 ## Cần người duyệt quyết
 
@@ -139,6 +175,9 @@ Lý do của ô "–": `spec-review.md` mục 4.
 
 - Bảng chạy tiếp: `docs/qa-kit/pipeline-database-sql.md` mục 8.2; số trống tiếp theo ở `CLAUDE.md`.
 - Thêm code sau lần chính thức làm đổi `code_hash`: chạy lần chính thức mới trước khi sinh lại RTM.
+- Commit gốc của lần chính thức: `fad9a28`; kết quả: `bc2f705`; CI xanh lần đầu trên `bc2f705` (checks run 51325347093, gitleaks run 51325347139).
+- Bằng chứng: `qa-runs/pagila-rental-payment/run-results/`, `evidence/bugs/`.
+- Dọn khi đóng đợt: `docker --context default compose down -v --remove-orphans` (giữ ảnh); mọi lần chạy đã xoá CSDL dùng một lần của mình (`leftover_disposable` rỗng).
 
 ## Notes (Ghi chú)
 
@@ -146,6 +185,7 @@ Lý do của ô "–": `spec-review.md` mục 4.
 
 ## Change history (Lịch sử thay đổi)
 
-| Ngày | Thay đổi |
-|---|---|
-| 2026-12-23 | Tạo báo cáo |
+| Ngày | Thay đổi | Lý do |
+|---|---|---|
+| 2026-12-23 | Tạo báo cáo | Bước 9 |
+| 2026-12-23 | Trạng thái đóng đợt, bảng tiêu chí kết thúc, bảng kết quả, điều kiện của kết luận, BUG-06 Critical, BUG-04 P1, sai lệch đủ hơn, ngân sách, cải tiến theo rủi ro | Review hoàn tất R-01 → R-10, review cuối F-01 → F-09, review PM đóng đợt PM-C-01 → PM-C-08 |

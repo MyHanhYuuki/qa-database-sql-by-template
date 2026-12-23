@@ -90,17 +90,17 @@ Không có (xem B-09 cho điểm mong manh).
 
 | Mã | Xử lý |
 |---|---|
-| B-01 | |
-| B-02 | |
-| B-03 | |
-| B-04 | |
-| B-05 | |
-| B-06 | |
-| B-07 | |
-| B-08 | |
-| B-09 | |
-| B-10 | |
-| B-11 | |
+| B-01 | Xem mục "Xử lý phát hiện" cuối file |
+| B-02 | Xem mục "Xử lý phát hiện" cuối file |
+| B-03 | Xem mục "Xử lý phát hiện" cuối file |
+| B-04 | Xem mục "Xử lý phát hiện" cuối file |
+| B-05 | Xem mục "Xử lý phát hiện" cuối file |
+| B-06 | Xem mục "Xử lý phát hiện" cuối file |
+| B-07 | Xem mục "Xử lý phát hiện" cuối file |
+| B-08 | Xem mục "Xử lý phát hiện" cuối file |
+| B-09 | Xem mục "Xử lý phát hiện" cuối file |
+| B-10 | Xem mục "Xử lý phát hiện" cuối file |
+| B-11 | Xem mục "Xử lý phát hiện" cuối file |
 
 ## Xử lý phát hiện (lượt sửa của orchestrator, 2026-12-23)
 

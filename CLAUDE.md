@@ -48,6 +48,6 @@ Hai file nói khác nhau: theo thứ tự hiệu lực ở `docs/qa-kit/rules-co
 Theo `docs/qa-kit/rules-core.md` C-24 đến C-34 (ngôn ngữ tài liệu: tiếng Việt).
 
 ## Git
-- Hỏi chủ đồ án trước mỗi push (C-35); commit cục bộ ở các mốc.
+- Commit ở các mốc; push ở mỗi mốc theo lời cho phép của chủ đồ án trong lời giao việc đợt 2026-12-23 (`docs/ke-hoach-kiem-thu.md` mục 10); ngoài phạm vi đó hỏi chủ đồ án trước khi push (C-35).
 - Tác giả commit: `MyHanhYuuki <87911349+MyHanhYuuki@users.noreply.github.com>` (git config của repo); không thêm dòng `Co-Authored-By` (C-37).
 - Nhánh chính: main; CI: `.github/workflows/checks.yml` (PostgreSQL service ghim digest, test đơn vị, máy kiểm, nháp mọi feature so với lần chính thức, RTM khớp bản commit), `.github/workflows/gitleaks.yml` (quét bí mật).

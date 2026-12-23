@@ -10,6 +10,8 @@ Ticket mô phỏng cho luồng thuê và thanh toán của cửa hàng cho thuê
 
 Pagila là bản chuyển sang PostgreSQL của bộ dữ liệu mẫu Sakila. Pagila không có đặc tả nghiệp vụ chính thức. Ticket này là bản mô phỏng của đồ án: vai PM đặt quy tắc nghiệp vụ, ghi giả định ở `q-and-a.md`. Mọi "bug" của đồ án là lệch so với ticket này.
 
+Quy tắc đặt sau lần khám phá dữ liệu (O-01 → O-13); AC-5 (ngày mở) và AC-6 (999,99) có biên lấy từ schema, là oracle yếu hơn (kế hoạch mục 2.1).
+
 Luồng: khách thuê một bản đĩa (`inventory`) ở cửa hàng → hệ thống ghi lượt thuê (`rental`) → khách trả đĩa (`return_date`) → thanh toán (`payment`) ghi cho lượt thuê.
 
 ## 2. Tiêu chí chấp nhận

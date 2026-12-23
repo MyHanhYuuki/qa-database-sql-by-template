@@ -57,6 +57,7 @@ Mọi số đếm dưới đây là quan sát, không phải oracle (C-09; DB-03
 | migration 001, 002 | TC-023 (`NOT NULL` sau thu hẹp) | TC-023 (trigger tương thích) | TC-024 (INV-06) | – | TC-025 (`lock_timeout`) | TC-022 | – |
 
 - Ô "–" theo dòng: `film_in_stock`, `inventory_held_by_customer` là function chỉ đọc, không có ràng buộc, không ghi nên không có giao dịch, đồng thời riêng; quyền `EXECUTE` của vai test đã đọc ở mục 2, ngoài Q18; trigger `last_updated` không có ràng buộc, quyền riêng, đồng thời của nó là đồng thời của `UPDATE` (TC-009); `rental`, `payment` không có logic trong CSDL ngoài trigger và function đã có dòng riêng; migration không có quyền riêng (chạy bằng vai chủ, DB-02).
+- Ràng buộc sẵn có của `rental` (khoá chính, 3 khoá ngoại, chỉ mục duy nhất `rental_date`, `inventory_id`, `customer_id`) không có TC riêng: không thuộc rủi ro của AC; bộ mẫu `example` của code mẫu đã kiểm khoá ngoại `inventory` và chỉ mục duy nhất (TC-001, TC-002 của `example`); TC-007 dùng hai khách khác nhau để lỗi mong đợi không đến từ chỉ mục này.
 - Cột chữ tiếng Việt (DB-10): không có; dữ liệu Pagila tiếng Anh, luồng không nhận chữ do người dùng nhập (CK-DB-11 không áp).
 
 ## 5. Rủi ro sản phẩm và độ sâu

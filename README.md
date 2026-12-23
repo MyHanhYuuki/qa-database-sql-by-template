@@ -4,7 +4,7 @@
 
 - **Hệ thống được test**: Pagila (commit `6ea53f8`, từ bản `pagila-v4.1.2`) trên PostgreSQL 18.7 kèm pgvector, chạy cục bộ bằng Docker
 - **Phạm vi**: `rental`, `inventory`, `payment` (55 phân vùng), `film_in_stock`, `inventory_held_by_customer`, trigger `last_updated`, migration mở rộng / thu hẹp của đồ án (hạn trả `due_date`)
-- **Kết quả**: một lần chạy chính thức hợp lệ, 25 TC (29 test): 21 đạt, 8 đỏ; 6/11 AC đạt; 4 bug sản phẩm High (ràng buộc thiếu, phân vùng hết hạn) và 3 bug chất lượng dữ liệu của bản chụp, so với requirement mô phỏng
+- **Kết quả**: một lần chạy chính thức hợp lệ, 25 TC (29 test): 21 đạt, 8 đỏ; 6/11 AC đạt; 4 bug sản phẩm High (ràng buộc thiếu, phân vùng hết hạn) và 3 bug chất lượng dữ liệu của bản chụp (1 Critical), so với requirement mô phỏng
 - **Công cụ**: Python 3.12, pytest 9.2.0, psycopg 3.3.10, Docker Compose
 - **Phiên bản kit**: qa-agent-kit v0.2.0-dev+37c4203 (nhãn do `kickoff-copy.mjs` in khi dựng đồ án), bản trước khi đưa bài học của đồ án này về kit
 - **Cập nhật**: 2026-12-23
@@ -42,7 +42,7 @@ Lần chạy chính thức `run-20261223T114604Z` (commit `fad9a28`), 2026-12-23
 | AC-6 | Số tiền không âm, tối đa 999,99, làm tròn | **Không đạt**: -0,01 được ghi (BUG-04) |
 | AC-7 | Thanh toán không mồ côi ở mọi phân vùng | **Không đạt**: 49/55 phân vùng thiếu khoá ngoại (BUG-02) |
 | AC-8 | Thanh toán đúng khách, không sớm hơn ngày thuê | **Không đạt** do dữ liệu: 5 sai khách (BUG-06), 14 665 sớm (BUG-07) |
-| AC-9, AC-10 | Thuê và trả tiền một giao dịch; vai ứng dụng không `TRUNCATE`, `ALTER` | Đạt |
+| AC-9, AC-10 | Thuê và trả tiền một giao dịch; vai ứng dụng không `TRUNCATE`, `ALTER` | Đạt (AC-9: TC-020 kiểm hành vi giao dịch của engine, Pagila không có function thuê) |
 | AC-11 | Migration hạn trả: lên, xuống, lên từng pha; code ghi cũ; `lock_timeout` | Đạt |
 
 | Đồng thời (N = 20, định trước) | Kết quả |
@@ -52,13 +52,14 @@ Lần chạy chính thức `run-20261223T114604Z` (commit `fad9a28`), 2026-12-23
 | Hai phiên cùng ghi trả một lượt thuê | 20/20 đúng một phiên ghi |
 
 - Mọi bug `Deferred`: dữ liệu mẫu không có đội sửa; test của bug giữ đỏ.
+- **Điều kiện**: 4 bug sản phẩm dựa trên câu trả lời Q1, Q8, Q11, Q12 của vai PM theo ủy quyền, chưa có người ngoài xác nhận; tiêu chí kết thúc nhóm 1 đạt 5/6, dòng ngày xác nhận của chủ đồ án còn trống (hạn 2026-12-30).
 - Các quyết định ở cổng HITL #0 → #3 do orchestrator đưa ra theo ủy quyền của chủ đồ án; project-manager và qa-reviewer xem lại; sáu câu trả lời có ảnh hưởng lớn chờ chủ đồ án xác nhận (`qa-runs/pagila-rental-payment/q-and-a.md`, báo cáo mục 6).
 
 Chi tiết: `docs/test-completion-report-20261223.md`; `qa-runs/pagila-rental-payment/triage.md`, `defects.md`.
 
 ## Vì sao kết quả không thể xanh giả
 
-Một lần pytest thoát 0 chưa phải là "đạt". Đồ án chặn xanh giả bằng năm lớp, đều do máy kiểm:
+Một lần pytest thoát 0 chưa phải là "đạt". Đồ án chặn các cách xanh giả đã biết (`docs/qa-kit/pipeline-database-sql.md` mục 6.2) bằng năm lớp, đều do máy kiểm; giới hạn còn lại: oracle là ticket mô phỏng, và vài biên lấy từ schema (`docs/ke-hoach-kiem-thu.md` mục 2.1).
 
 1. **Oracle phải đỏ được**: mỗi bất biến `INV-nn` có truy vấn vi phạm ở `casebook.md`; fixture `neg` đọc đúng truy vấn đó (test không tự viết lại), chạy trên dữ liệu (0 dòng), sau câu phá trong savepoint (≥ 1 dòng), sau rollback (0 dòng). `build_rtm.py` chỉ cho TC có bất biến là "Passed" khi có bản ghi đỏ của `neg` với SHA-256 khớp `casebook.md`. Bản chụp đã vi phạm bất biến thì đối chứng âm chạy trên dữ liệu sửa tạm trong savepoint, rồi kiểm dữ liệu gốc.
 2. **Oracle độc lập với đối tượng**: `q.sut` chạy function đang test, `q.oracle` chạy truy vấn trên bảng gốc; oracle gọi lại đối tượng hay lặp SQL của nó thì lỗi (`check_sql.py` SQL-1, gác lúc chạy). Một test so hai truy vấn kỳ vọng với `casebook.md`.

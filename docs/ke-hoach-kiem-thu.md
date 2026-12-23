@@ -131,7 +131,7 @@ Thang: khả năng và ảnh hưởng Thấp / Trung bình / Cao; mức = ô cao
 | HITL #3 | `[4]` | `triage.md` | orchestrator theo ủy quyền | "Quyết định HITL #3" |
 
 - Mọi quyết định ủy quyền ghi ở bảng "Cổng ủy quyền" của `q-and-a.md`; project-manager và qa-reviewer xác nhận sau đợt; chủ đồ án điền ngày xác nhận.
-- **Giới hạn ủy quyền**: orchestrator không tự quyết: chấp nhận rủi ro thay chủ đồ án ngoài quyết định `Deferred` của dữ liệu mẫu; sửa bản chụp; đổi AC sau HITL #1 mà không qua HITL thu nhỏ; công bố ra ngoài repo. Push lên repo của đồ án theo lời giao việc.
+- **Giới hạn ủy quyền**: orchestrator không tự quyết: chấp nhận rủi ro thay chủ đồ án ngoài quyết định `Deferred` của dữ liệu mẫu; sửa bản chụp; đổi AC sau HITL #1 mà không qua HITL thu nhỏ; công bố ra ngoài repo. Push lên repo của đồ án: lời giao việc của chủ đồ án cho phép commit và push ở mỗi mốc (C-35 được đáp ứng bằng lời cho phép đó, ghi ở đây).
 - Lần chạy chính thức chạy theo ủy quyền trước khi chủ đồ án xác nhận (review PM-01 đề nghị xác nhận trước): lời giao việc ủy quyền cả HITL #0 → #3 và cho xác nhận sau đợt; nếu chủ đồ án đổi câu trả lời, lần chính thức mới chạy theo rủi ro ở mục 11.
 
 ## 11. Rủi ro dự án và cách xử lý
@@ -149,6 +149,18 @@ Thang: khả năng và ảnh hưởng Thấp / Trung bình / Cao; mức = ô cao
 | CI luôn đỏ vì bug đang mở | Lần nháp trên CI thoát 1 | CI so lần nháp với lần chính thức từng test (`scripts/compare_draft.py`) | orchestrator |
 | Rollback lọt, dọn sót | Baseline lệch | Lần chạy không hợp lệ, xử lý nguyên nhân, chạy lần mới (DB-17) | orchestrator |
 | Lộ mật khẩu | Máy quét báo | Mật khẩu chỉ ở biến môi trường; Gitleaks trên CI | orchestrator |
+
+### 11.1 Kết cục sau đợt
+
+| Rủi ro | Kết cục |
+|---|---|
+| Oracle suy từ dữ liệu mẫu | Không xảy ra: review test-design kiểm C-09; biên lấy từ schema ghi ở 2.1 |
+| Người trả lời câu hỏi là tác giả đề xuất | Đã xảy ra: sáu câu chờ chủ đồ án xác nhận |
+| Bản chụp vi phạm bất biến | Đã xảy ra: 3 bất biến; xử lý bằng đối chứng âm trên dữ liệu sửa tạm |
+| CI luôn đỏ vì bug đang mở | Không xảy ra: CI xanh lần đầu nhờ `compare_draft.py` |
+| Rollback lọt, dọn sót | Không xảy ra: baseline = ở mọi lần chạy |
+| Lộ mật khẩu | Không xảy ra: Gitleaks sạch |
+| Các rủi ro còn lại | Không xảy ra |
 
 ## 12. Câu hỏi mở và giả định
 

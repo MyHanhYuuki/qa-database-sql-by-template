@@ -109,7 +109,7 @@ Chưa được bắt đầu. Luật trước lần chạy chính thức yêu c�
 
 | Mã | Xử lý |
 |---|---|
-| | (bên sửa điền) |
+| S-01 → S-12 | Xem mục "Xử lý phát hiện" cuối file |
 
 ## Kiểm lại lượt 2
 

@@ -33,7 +33,7 @@ Không có hệ thống "đang chạy" của bên khác: test chạy trên bản
 |---|---|
 | Nạp Pagila gồm tải | 15,1 s; 16 bảng gốc, 122 209 dòng, khớp bản ghim |
 | Sao template | dưới 1 s |
-| Lần nháp của feature | khoảng 60 s, 28 test cho 25 TC (TC-021 tham số hoá 4 lệnh) |
+| Lần nháp của feature | khoảng 60 s, 29 test cho 25 TC (TC-001 có 2 test, TC-021 tham số hoá 4 lệnh) |
 
 ## Vai
 

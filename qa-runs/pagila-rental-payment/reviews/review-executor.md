@@ -75,9 +75,9 @@ Bước sau không bị chặn. Không cần chạy lại lần chính thức.
 
 | Mã | Xử lý |
 |---|---|
-| E-01 | |
-| E-02 | |
-| E-03 | |
+| E-01 | Xem mục "Xử lý phát hiện" cuối file |
+| E-02 | Xem mục "Xử lý phát hiện" cuối file |
+| E-03 | Xem mục "Xử lý phát hiện" cuối file |
 
 ## Xử lý phát hiện (lượt sửa của orchestrator, 2026-12-23)
 

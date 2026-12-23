@@ -56,6 +56,8 @@ Không có câu blocking: đích, bản chụp, vai và người duyệt test ph
 
 Giới hạn đã biết (review D-11, M-13): người trả lời, người duyệt test phá huỷ và tác giả của đề xuất là cùng một vai (orchestrator); các câu ảnh hưởng nhiều nhất tới kết luận (Q1, Q8, Q11, Q12, Q19, Q22) được nêu riêng để project-manager, qa-reviewer và chủ đồ án xác nhận sau đợt.
 
+Xác nhận của project-manager (`reviews/pm/20261223-closing.md`, 2026-12-23): HITL #0 xác nhận; HITL #1 xác nhận có điều kiện (chủ đồ án xác nhận sáu câu Q1, Q8, Q11, Q12, Q19, Q22); HITL #2 xác nhận; HITL #3 xác nhận có điều kiện, điều kiện (BUG-04 P1, BUG-06 Critical) đã làm. qa-reviewer soát mọi bước (`reviews/`). Cột ngày xác nhận của chủ đồ án để chủ đồ án điền.
+
 Chủ đồ án giao các cổng HITL #0 → #3 của đợt này cho orchestrator; mỗi cổng thêm một dòng khi quyết định. Project-manager và qa-reviewer xem lại; ngày xác nhận điền sau đợt. Nhãn cổng ghi dạng `YYYY-MM-DD, <người duyệt>` vì `run_tests.py --official` chỉ nhận dạng đó (DB-20).
 
 ## Lịch sử thay đổi

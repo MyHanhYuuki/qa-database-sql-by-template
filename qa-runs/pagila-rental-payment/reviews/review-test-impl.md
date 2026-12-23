@@ -86,7 +86,7 @@ Kết luận: Đạt có điều kiện.
 
 | # | Bên sửa xử lý | Ghi chú |
 |---|---|---|
-| M-00 → M-17 | | |
+| M-00 → M-17 | Xem mục \"Xử lý phát hiện\" cuối file | |
 
 ## Xử lý phát hiện (lượt sửa của orchestrator, 2026-12-23)
 

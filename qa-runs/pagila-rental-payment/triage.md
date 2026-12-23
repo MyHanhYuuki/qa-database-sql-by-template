@@ -14,6 +14,7 @@ Phân loại kết quả của các lần chạy: lần nháp của bước 3 v�
 | run-20261223T111911Z | 28 | 19 passed, 9 failed | 0/20, 20/20, 20/20 | = | TC-023 `script-issue`: dữ liệu test trùng chỉ mục duy nhất (rental_date, inventory_id, customer_id); sửa ở lần sau (vòng 1/2 của TC-023) |
 | run-20261223T112038Z | 28 | 20 passed, 8 failed | 0/20, 20/20, 20/20 | = | Mọi đối chứng âm đỏ (6/6 bất biến) |
 | run-20261223T114239Z | 29 | 21 passed, 8 failed | 0/20, 20/20, 20/20 | = | Sau review bước 3 lượt 1 |
+| run-20261223T115020Z | 29 | 21 passed, 8 failed | 0/20, 20/20, 20/20 | = | Sau lần chính thức, kiểm `compare_draft.py`: khớp từng test |
 
 ## 2. Lần chạy chính thức
 
@@ -52,14 +53,14 @@ Kết quả theo test đỏ (bằng chứng ở `run-results/run-20261223T114604
 | Không có phân vùng từ 2026-08-01 | TC-013 | `real-bug` | High | Chặn thu tiền ở ngày hiện tại |
 | Nhận số tiền âm | TC-014 | `real-bug` | High | Ghi được dữ liệu sai về tiền |
 | Lượt thuê chồng thời gian trong bản chụp | TC-006 | `data-issue` | Medium | Chất lượng dữ liệu; tồn kho lịch sử sai |
-| Thanh toán sai khách trong bản chụp | TC-017 | `data-issue` | High | 5 dòng, một lượt thuê; tiền ghi cho sai khách |
+| Thanh toán sai khách trong bản chụp | TC-017 | `data-issue` | Critical | 5 dòng, một lượt thuê; tiền ghi cho sai khách |
 | Thanh toán sớm hơn ngày thuê trong bản chụp | TC-018 | `data-issue` | Medium | Thời điểm sai, số tiền không sai |
 
 ### Quyết định HITL #3
 
 - **Quyết định HITL #3**: 2026-12-23, orchestrator (chủ đồ án giao; PM+QA xác nhận sau)
-- Bốn `real-bug` ghi thành BUG-01 → BUG-04, severity High như đề xuất; priority theo `defects.md` (P1: BUG-01 → BUG-03; P2: BUG-04); trạng thái `Deferred`: dữ liệu mẫu không có đội sửa, test của bug giữ đỏ (kế hoạch 5.1).
-- Ba `data-issue` ghi thành bug chất lượng dữ liệu BUG-05 → BUG-07: BUG-05 Medium P2, BUG-06 High P3 (tiền ghi cho sai khách, sửa sau review B-03), BUG-07 Medium P3; `Deferred`; không sửa bản chụp (chủ dữ liệu không có; sửa bản chụp làm lần chạy không còn so được với bản ghim). Bản sửa dữ liệu, nếu có, là câu hỏi riêng cho chủ đồ án (DB-21).
+- Bốn `real-bug` ghi thành BUG-01 → BUG-04, severity High như đề xuất; priority P1 (BUG-04 lên P1 theo review PM đóng đợt PM-C-02); trạng thái `Deferred`: dữ liệu mẫu không có đội sửa, test của bug giữ đỏ (kế hoạch 5.1).
+- Ba `data-issue` ghi thành bug chất lượng dữ liệu BUG-05 → BUG-07: BUG-05 Medium P2, BUG-06 Critical P3 (tiền đã ghi cho sai khách; review B-03, PM-C-02), BUG-07 Medium P3; `Deferred`; không sửa bản chụp (chủ dữ liệu không có; sửa bản chụp làm lần chạy không còn so được với bản ghim). Bản sửa dữ liệu, nếu có, là câu hỏi riêng cho chủ đồ án (DB-21).
 - Không đổi kỳ vọng, không đổi bất biến; không chạy lại lần chính thức.
 - Giới hạn: cùng một vai (orchestrator) đề xuất, phân loại và duyệt; project-manager, qa-reviewer xem lại, chủ đồ án xác nhận sau đợt (dòng HITL #3 của bảng Cổng ủy quyền).
 

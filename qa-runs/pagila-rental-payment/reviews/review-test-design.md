@@ -74,7 +74,7 @@ Kết luận: Đạt có điều kiện.
 
 | # | Bên sửa xử lý | Ghi chú |
 |---|---|---|
-| D-01 → D-11 | | |
+| D-01 → D-11 | Xem mục \"Xử lý phát hiện\" cuối file | |
 
 ## Xử lý phát hiện (lượt sửa của orchestrator, 2026-12-23)
 
