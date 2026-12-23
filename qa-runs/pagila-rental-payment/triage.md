@@ -62,7 +62,7 @@ Kết quả theo test đỏ (bằng chứng ở `run-results/run-20261223T114604
 - Bốn `real-bug` ghi thành BUG-01 → BUG-04, severity High như đề xuất; priority P1 (BUG-04 lên P1 theo review PM đóng đợt PM-C-02); trạng thái `Deferred`: dữ liệu mẫu không có đội sửa, test của bug giữ đỏ (kế hoạch 5.1).
 - Ba `data-issue` ghi thành bug chất lượng dữ liệu BUG-05 → BUG-07: BUG-05 Medium P2, BUG-06 Critical P3 (tiền đã ghi cho sai khách; review B-03, PM-C-02), BUG-07 Medium P3; `Deferred`; không sửa bản chụp (chủ dữ liệu không có; sửa bản chụp làm lần chạy không còn so được với bản ghim). Bản sửa dữ liệu, nếu có, là câu hỏi riêng cho chủ đồ án (DB-21).
 - Không đổi kỳ vọng, không đổi bất biến; không chạy lại lần chính thức.
-- Giới hạn: cùng một vai (orchestrator) đề xuất, phân loại và duyệt; project-manager, qa-reviewer xem lại, chủ đồ án xác nhận sau đợt (dòng HITL #3 của bảng Cổng ủy quyền).
+- Giới hạn: cùng một vai (orchestrator) đề xuất, phân loại và duyệt; project-manager, qa-reviewer xem lại và, theo giao việc của chủ đồ án, xác nhận 2026-12-23 (dòng HITL #3 của bảng Cổng ủy quyền).
 
 ## Lịch sử thay đổi
 
@@ -70,3 +70,4 @@ Kết quả theo test đỏ (bằng chứng ở `run-results/run-20261223T114604
 |---|---|---|
 | 2026-12-23 | Tạo triage: 4 lần nháp, lần chính thức, quyết định HITL #3 | Bước 4, HITL #3 |
 | 2026-12-23 | Test bị lọc của bộ mẫu, đối chứng âm trên dữ liệu sửa tạm, giới hạn của HITL #3, priority theo `defects.md` | Review executor E-01 → E-03, review defects B-02, B-03 |
+| 2026-12-23 | Giới hạn của HITL #3: ghi đã xác nhận 2026-12-23 | Chủ đồ án giao project-manager, qa-reviewer xác nhận |

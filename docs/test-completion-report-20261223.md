@@ -3,19 +3,19 @@
 Báo cáo hoàn tất đợt kiểm thử cơ sở dữ liệu luồng thuê và thanh toán của Pagila trên PostgreSQL cục bộ, feature `pagila-rental-payment`.
 
 - **Đợt**: 2026-12-23 · **Lần chạy chính thức**: `run-20261223T114604Z` (commit `fad9a28`)
-- **Người viết**: orchestrator · **Người soát**: qa-reviewer (`reviews/review-completion-20261223.md`), project-manager (`reviews/pm/20261223-closing.md`) · **Người duyệt**: chủ đồ án, chưa duyệt (hạn xác nhận 2026-12-30)
+- **Người viết**: orchestrator · **Người soát**: qa-reviewer (`reviews/review-completion-20261223.md`), project-manager (`reviews/pm/20261223-closing.md`) · **Người duyệt**: project-manager và qa-reviewer theo giao việc của chủ đồ án, duyệt 2026-12-23
 - **Khung**: `docs/qa-kit/template-test-completion-report-core.md` (theo ISTQB CTFL v4.0.1 mục 5.3.2), rút gọn
 - **Nguồn số liệu**: `qa-runs/pagila-rental-payment/run-results/run-20261223T114604Z.json`, `rtm.md` (sinh bằng `scripts/build_rtm.py`), `triage.md`, `defects.md`
 
 ## Tóm tắt và khuyến nghị (Summary and recommendation)
 
-- **Trạng thái đóng đợt**: tiêu chí kết thúc nhóm 1 đạt 5/6; dòng "cổng ủy quyền có ngày xác nhận" chưa đạt, chờ chủ đồ án (hạn 2026-12-30). Kế hoạch mục 7 cho đóng đợt khi dòng này được nêu ở "Cần người duyệt quyết"; đây là cách hiểu nới hơn tiêu chí của kit, ghi rõ ở đây.
-- **Điều kiện của kết luận**: 4 bug sản phẩm dựa trên câu trả lời Q1, Q8, Q11, Q12 của vai PM theo ủy quyền, chưa có người ngoài xác nhận; chủ đồ án đổi câu nào thì bug liên quan có thể không còn.
+- **Trạng thái đóng đợt**: tiêu chí kết thúc nhóm 1 đạt 6/6; bốn dòng "Cổng ủy quyền" có ngày xác nhận 2026-12-23 (chủ đồ án giao project-manager, qa-reviewer xác nhận). Đợt đóng.
+- **Căn cứ của kết luận**: 4 bug sản phẩm dựa trên câu trả lời Q1, Q8, Q11, Q12 của vai PM theo ủy quyền; sáu câu then chốt (Q1, Q8, Q11, Q12, Q19, Q22) được project-manager, qa-reviewer xác nhận sau đợt theo giao việc của chủ đồ án, không câu nào đổi (`q-and-a.md` mục "Căn cứ xác nhận"). Các câu vẫn là giả định của ticket mô phỏng, không phải hành vi tác giả Pagila công bố.
 - 25 TC (29 test) chạy một lần chính thức hợp lệ: 21 test đạt, 8 đỏ; baseline sau bằng trước; 6/11 AC đạt.
 - Hai function tồn kho, trigger `last_updated`, quyền của vai ứng dụng và migration hạn trả hai pha đều đạt. AC-9 (thuê và trả tiền một giao dịch) đạt, nhưng TC-020 chỉ kiểm hành vi giao dịch của engine, Pagila không có function thuê.
 - Bốn bug sản phẩm, đều High, so với ticket mô phỏng: CSDL không chặn lượt thuê mở thứ hai trên cùng bản đĩa (0/20 ở hai phiên đồng thời); 49/55 phân vùng thanh toán thiếu khoá ngoại; không có phân vùng cho thanh toán từ 2026-08-01, nên thanh toán ở ngày hiện tại bị từ chối; số tiền âm được ghi.
 - Ba bug chất lượng dữ liệu của bản chụp: 2 908 cặp lượt thuê chồng thời gian (Medium), 5 thanh toán sai khách (Critical theo kế hoạch 5.1: tiền đã ghi sai), 14 665 thanh toán sớm hơn ngày thuê (Medium).
-- **Khuyến nghị**: nếu luồng này là luồng thật, nó chưa đủ cho tiền thật khi chưa có ba ràng buộc (BUG-01, BUG-02, BUG-04) và việc tạo phân vùng định kỳ (BUG-03). Với mục đích học của đồ án: đóng đợt khi chủ đồ án xác nhận, bug giữ `Deferred`.
+- **Khuyến nghị**: nếu luồng này là luồng thật, nó chưa đủ cho tiền thật khi chưa có ba ràng buộc (BUG-01, BUG-02, BUG-04) và việc tạo phân vùng định kỳ (BUG-03). Với mục đích học của đồ án: đóng đợt, bug giữ `Deferred`.
 
 ### Tiêu chí kết thúc
 
@@ -26,7 +26,7 @@ Báo cáo hoàn tất đợt kiểm thử cơ sở dữ liệu luồng thuê và
 | Test cô lập, engine đích, hồ sơ lần chạy | Có | Có (digest, SHA-256, commit, `code_hash`) | Đạt |
 | Thao tác bị từ chối có bước đọc lại | Mọi TC có thao tác bị từ chối | Có | Đạt |
 | Lần chính thức hợp lệ, baseline, số test khớp TC, RTM | Có | Hợp lệ, baseline =, 29 test / 25 TC, RTM sinh bằng script | Đạt |
-| x/N với N đã duyệt; quét riêng tư; cổng ủy quyền có ngày xác nhận | Có | x/N và quét đạt; ngày xác nhận của chủ đồ án còn trống | Không đạt |
+| x/N với N đã duyệt; quét riêng tư; cổng ủy quyền có ngày xác nhận | Có | x/N và quét đạt; 4/4 cổng có ngày xác nhận 2026-12-23 | Đạt |
 | Nhóm 2 (sẵn sàng phát hành) | – | Không áp dụng: dữ liệu mẫu không phát hành | – |
 
 ### Bảng kết quả
@@ -126,14 +126,14 @@ Lý do của ô "–": `spec-review.md` mục 4.
 
 ## 6. Sai lệch và rủi ro (Deviations and risks)
 
-- **Ủy quyền cổng**: HITL #0 → #3 do orchestrator quyết theo ủy quyền; người trả lời câu hỏi, người duyệt test phá huỷ và tác giả đề xuất là cùng một vai. Sáu câu ảnh hưởng nhiều nhất (Q1, Q8, Q11, Q12, Q19, Q22) chờ chủ đồ án xác nhận; đổi câu nào thì AC, TC liên quan sửa theo HITL thu nhỏ và chạy lần chính thức mới. Review PM (PM-01) đề nghị xác nhận trước lần chạy chính thức; đồ án đi theo lời giao việc (xác nhận sau đợt) và ghi lệch này.
+- **Ủy quyền cổng**: HITL #0 → #3 do orchestrator quyết theo ủy quyền; người trả lời câu hỏi, người duyệt test phá huỷ và tác giả đề xuất là cùng một vai. Sáu câu ảnh hưởng nhiều nhất (Q1, Q8, Q11, Q12, Q19, Q22) được xác nhận sau đợt (2026-12-23, chủ đồ án giao project-manager, qa-reviewer), không câu nào đổi, nên AC, TC và lần chính thức giữ nguyên. Review PM (PM-01) đề nghị xác nhận trước lần chạy chính thức; đồ án đi theo lời giao việc (xác nhận sau đợt) và ghi lệch này. Người xác nhận vẫn là các vai agent, không phải người ngoài dự án.
 - **Bước 0 trước `intake.md`**: môi trường được dựng trước khi viết phiếu tiếp nhận vì đích đã có trong lời giao việc (`docs/ai-log.md` #1).
 - **Migration do cùng orchestrator viết** cùng AC-11 và INV-06, không có vai phát triển độc lập; giảm bằng đối chứng âm và truy vấn kỳ vọng viết theo câu chữ của AC.
 - **Oracle yếu ở biên lấy từ schema**: AC-5 (ngày mở), AC-6 (999,99), biên phân vùng của TC-013 (kế hoạch mục 2.1).
 - **Lần nháp và kết quả**: 4 lần nháp của feature trước lần chính thức và 1 lần sau (kiểm `compare_draft.py`, `triage.md` mục 1); lỗi script của TC-023 ở lần nháp thứ 2, sửa ở lần thứ 3 (vòng 1/2 của TC đó). Giới hạn "tối đa 2 lần nháp mỗi TC" hiểu là 2 vòng sửa mỗi TC; cả feature chạy 4 lần nháp vì các lần sau do lượt sửa theo review, không phải chạy lại để lấy lần đẹp. 1 lần chính thức, không chạy lại.
 - **Không có lượt soát độc lập thứ hai** cho bước `[0a]`, 1, 2 và 6 (lượt sửa do orchestrator tự kiểm, review cuối kiểm lại các phát hiện chính); bước 3 có hai lượt.
 - **Bước 0, ca kiểm âm của bản chụp**: sửa một byte của file đã tải thì `load_snapshot.py` xoá file và tải lại, không dừng như mô tả của pipeline; không nạp dữ liệu sai, nhưng ca kiểm âm như mô tả không đỏ. Ca checksum sai có trong test đơn vị của script (`docs/ai-log.md` #1).
-- **Tiêu chí kết thúc nới hơn kit**: xem mục "Tiêu chí kết thúc".
+- **Tiêu chí kết thúc**: bản trước ghi đóng đợt khi dòng ngày xác nhận còn trống (cách hiểu nới hơn kit); dòng này đạt từ 2026-12-23, nên không còn lệch.
 - **Ngân sách thực tế**: nạp 15 s; 5 lần nháp khoảng 1 phút mỗi lần; lần chính thức 39 s; CI 75 s; mức dùng công cụ AI không đo trong đồ án.
 
 ## 7. Bài học (Lessons learned)
@@ -147,7 +147,7 @@ Chi tiết từng bài học: `docs/ai-log.md` #2, #5 → #7.
 
 ## 8. Khuyến nghị (Recommendation)
 
-- Đóng đợt với 4 bug sản phẩm High và 3 bug chất lượng dữ liệu, đều `Deferred`, sau khi chủ đồ án xác nhận.
+- Đóng đợt với 4 bug sản phẩm High và 3 bug chất lượng dữ liệu, đều `Deferred` (cổng ủy quyền xác nhận 2026-12-23).
 - **Đợt sau**: test lại khi có bản sửa của BUG-01 → BUG-04; ràng buộc loại trừ cho lượt đã trả (Q22).
 - Nếu luồng dùng cho tiền thật: thêm chỉ mục duy nhất một phần cho lượt mở, khoá ngoại và `CHECK` trên bảng cha `payment`, việc tạo phân vùng định kỳ; xử lý dữ liệu đã hỏng (BUG-05 → BUG-07) là quyết định riêng của chủ dữ liệu.
 
@@ -159,6 +159,7 @@ Sắp theo rủi ro, cao trước.
 |---|---|---|---|
 | Test lại sau bản sửa của BUG-01 → BUG-04, đổi câu phá của INV-02, INV-05 | Câu phá hiện dựa vào ràng buộc thiếu | Có bản sửa (migration của đồ án hay bản Pagila mới) | 1 lần nháp, 1 lần chính thức |
 | Ràng buộc loại trừ trên khoảng thời gian thuê (chồng của lượt đã trả) | Q22 để ngoài phạm vi | Xử lý dữ liệu của BUG-05 | 2–3 TC |
+| Ghim `TimeZone` UTC trong migration `001` (`SET LOCAL TimeZone = 'UTC'`) | Công thức hạn trả của Q19 "(UTC)" hiện dựa vào `TimeZone` UTC của máy chủ; phiên ở múi giờ có giờ mùa hè cộng ngày khác (PM + QA, 2026-12-23) | Sửa `db/` đổi `code_hash`: cần lần chính thức mới | 1 lần nháp, 1 lần chính thức |
 | Vai phát triển độc lập viết migration | Giới hạn ở mục 6 | Có vai thứ hai | – |
 | Trạng thái khách (`active` / `activebool`), phí trễ hạn, `get_customer_balance` | Ngoài phạm vi đợt này (Q4, Q20) | Câu hỏi requirement mới | Một feature |
 | Luồng thuê chạy ở SERIALIZABLE | TC-008 cho thấy mức này chặn được trùng lượt mở | Quyết định của chủ đồ án | 1–2 TC |
@@ -168,7 +169,7 @@ Sắp theo rủi ro, cao trước.
 
 | Việc | Hạn |
 |---|---|
-| Xác nhận sáu câu Q1, Q8, Q11, Q12, Q19, Q22 và các dòng của bảng "Cổng ủy quyền" | 2026-12-30 |
+| Xác nhận sáu câu Q1, Q8, Q11, Q12, Q19, Q22 và các dòng của bảng "Cổng ủy quyền" | Đã quyết 2026-12-23 (chủ đồ án giao PM, QA xác nhận): xác nhận cả sáu câu và bốn cổng |
 | Có sửa dữ liệu của bản chụp (BUG-05 → BUG-07) cho đợt sau không | Đợt sau |
 
 ## Phụ lục cho đội AI agent
@@ -189,3 +190,4 @@ Sắp theo rủi ro, cao trước.
 |---|---|---|
 | 2026-12-23 | Tạo báo cáo | Bước 9 |
 | 2026-12-23 | Trạng thái đóng đợt, bảng tiêu chí kết thúc, bảng kết quả, điều kiện của kết luận, BUG-06 Critical, BUG-04 P1, sai lệch đủ hơn, ngân sách, cải tiến theo rủi ro | Review hoàn tất R-01 → R-10, review cuối F-01 → F-09, review PM đóng đợt PM-C-01 → PM-C-08 |
+| 2026-12-23 | Người duyệt; nhóm 1 đạt 6/6, đợt đóng; căn cứ của kết luận; mục 6 ủy quyền cổng và tiêu chí kết thúc; mục 8; mục 9 thêm việc ghim `TimeZone` của migration; "Cần người duyệt quyết" ghi đã quyết | Chủ đồ án giao project-manager, qa-reviewer xác nhận cổng ủy quyền và sáu câu |

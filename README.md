@@ -52,8 +52,8 @@ Lần chạy chính thức `run-20261223T114604Z` (commit `fad9a28`), 2026-12-23
 | Hai phiên cùng ghi trả một lượt thuê | 20/20 đúng một phiên ghi |
 
 - Mọi bug `Deferred`: dữ liệu mẫu không có đội sửa; test của bug giữ đỏ.
-- **Điều kiện**: 4 bug sản phẩm dựa trên câu trả lời Q1, Q8, Q11, Q12 của vai PM theo ủy quyền, chưa có người ngoài xác nhận; tiêu chí kết thúc nhóm 1 đạt 5/6, dòng ngày xác nhận của chủ đồ án còn trống (hạn 2026-12-30).
-- Các quyết định ở cổng HITL #0 → #3 do orchestrator đưa ra theo ủy quyền của chủ đồ án; project-manager và qa-reviewer xem lại; sáu câu trả lời có ảnh hưởng lớn chờ chủ đồ án xác nhận (`qa-runs/pagila-rental-payment/q-and-a.md`, báo cáo mục 6).
+- **Căn cứ**: 4 bug sản phẩm dựa trên câu trả lời Q1, Q8, Q11, Q12 của vai PM theo ủy quyền; sáu câu then chốt được project-manager, qa-reviewer xác nhận sau đợt theo giao việc của chủ đồ án (2026-12-23), không câu nào đổi; tiêu chí kết thúc nhóm 1 đạt 6/6, đợt đóng.
+- Các quyết định ở cổng HITL #0 → #3 do orchestrator đưa ra theo ủy quyền của chủ đồ án; project-manager và qa-reviewer xem lại; sáu câu trả lời có ảnh hưởng lớn đã xác nhận (`qa-runs/pagila-rental-payment/q-and-a.md` mục "Căn cứ xác nhận", báo cáo mục 6).
 
 Chi tiết: `docs/test-completion-report-20261223.md`; `qa-runs/pagila-rental-payment/triage.md`, `defects.md`.
 
@@ -112,7 +112,7 @@ flowchart TD
 
 Đọc sơ đồ:
 
-- Đợt này chủ đồ án ủy quyền HITL #0 → #3 cho orchestrator; mỗi quyết định ghi ở bảng "Cổng ủy quyền" của `qa-runs/pagila-rental-payment/q-and-a.md`, project-manager và qa-reviewer xem lại, chủ đồ án xác nhận sau đợt.
+- Đợt này chủ đồ án ủy quyền HITL #0 → #3 cho orchestrator; mỗi quyết định ghi ở bảng "Cổng ủy quyền" của `qa-runs/pagila-rental-payment/q-and-a.md`, project-manager và qa-reviewer xem lại và, theo giao việc của chủ đồ án, xác nhận sau đợt (2026-12-23).
 - qa-reviewer và project-manager chạy là agent con độc lập, ngữ cảnh tách khỏi orchestrator; biên bản ở `qa-runs/pagila-rental-payment/reviews/`, `reviews/`.
 - Pipeline đầy đủ: `docs/qa-kit/pipeline-database-sql.md`.
 
@@ -240,3 +240,4 @@ Pagila phát hành theo PostgreSQL License; PostgreSQL và pgvector theo Postgre
 | Ngày | Thay đổi |
 |---|---|
 | 2026-12-23 | Tạo README của đồ án |
+| 2026-12-23 | Kết quả: cổng ủy quyền và sáu câu then chốt đã xác nhận, nhóm 1 đạt 6/6 |

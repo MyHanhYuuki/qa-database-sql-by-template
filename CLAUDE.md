@@ -6,7 +6,7 @@
 - **Topic**: database-sql (không có topic nền)
 - **Bản công khai để tham khảo**: Pagila, repo https://github.com/devrimgunduz/pagila (PostgreSQL License), commit `6ea53f8` (từ bản `pagila-v4.1.2`); không có đặc tả nghiệp vụ chính thức
 - **Môi trường chạy test**: `postgresql://127.0.0.1:55432`, PostgreSQL 18.7 kèm pgvector trong Docker (`docker-compose.yml`, ảnh ghim digest); bản chụp tải theo URL ghim và SHA-256 (`db/snapshots.json`), không commit; mỗi lần chạy sao một CSDL dùng một lần từ template
-- **Người duyệt**: chủ đồ án ở mọi cổng HITL; đợt 2026-12-23 ủy quyền HITL #0 → #3 cho orchestrator (bảng "Cổng ủy quyền" của `qa-runs/pagila-rental-payment/q-and-a.md`)
+- **Người duyệt**: chủ đồ án ở mọi cổng HITL; đợt 2026-12-23 ủy quyền HITL #0 → #3 cho orchestrator (bảng "Cổng ủy quyền" của `qa-runs/pagila-rental-payment/q-and-a.md`); project-manager và qa-reviewer xác nhận các cổng thay chủ đồ án ngày 2026-12-23
 
 ## Đọc trước
 1. `CLAUDE.md` này.
@@ -48,6 +48,6 @@ Hai file nói khác nhau: theo thứ tự hiệu lực ở `docs/qa-kit/rules-co
 Theo `docs/qa-kit/rules-core.md` C-24 đến C-34 (ngôn ngữ tài liệu: tiếng Việt).
 
 ## Git
-- Commit ở các mốc; push ở mỗi mốc theo lời cho phép của chủ đồ án trong lời giao việc đợt 2026-12-23 (`docs/ke-hoach-kiem-thu.md` mục 10); ngoài phạm vi đó hỏi chủ đồ án trước khi push (C-35).
+- Commit và push ở các mốc: chủ đồ án cho phép agent tự commit và push ở mỗi mốc của đợt 2026-12-23 (`docs/ke-hoach-kiem-thu.md` mục 10); ngoài phạm vi đó hỏi chủ đồ án trước khi push (C-35).
 - Tác giả commit: `MyHanhYuuki <87911349+MyHanhYuuki@users.noreply.github.com>` (git config của repo); không thêm dòng `Co-Authored-By` (C-37).
 - Nhánh chính: main; CI: `.github/workflows/checks.yml` (PostgreSQL service ghim digest, test đơn vị, máy kiểm, nháp mọi feature so với lần chính thức, RTM khớp bản commit), `.github/workflows/gitleaks.yml` (quét bí mật).

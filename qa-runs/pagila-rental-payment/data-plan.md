@@ -38,7 +38,7 @@ Ba lớp dữ liệu của feature, cách cô lập, luật cho cột đổi the
 
 | Việc | TC | Nơi chạy | Người duyệt |
 |---|---|---|---|
-| Migration lên, xuống (đổi cấu trúc `rental`) | TC-022 → TC-025 | CSDL dùng một lần | orchestrator theo ủy quyền (Q19); chủ đồ án xác nhận sau đợt (review M-13) |
+| Migration lên, xuống (đổi cấu trúc `rental`) | TC-022 → TC-025 | CSDL dùng một lần | orchestrator theo ủy quyền (Q19); xác nhận 2026-12-23 (chủ đồ án giao PM, QA xác nhận; review M-13) |
 | `DROP DATABASE` bản sao dùng một lần | TC-007 → TC-009, TC-022 → TC-025 | CSDL dùng một lần | như trên |
 
 ## Lịch sử thay đổi
@@ -47,3 +47,4 @@ Ba lớp dữ liệu của feature, cách cô lập, luật cho cột đổi the
 |---|---|---|
 | 2026-12-23 | Tạo kế hoạch dữ liệu | Bước 2 |
 | 2026-12-23 | Mã từ chối của TC-008 theo Q17; `statement_timeout`; nhãn `Chốt HITL #2` ghi sau review và lượt sửa | Review test-impl M-00, M-04, M-12 |
+| 2026-12-23 | Người duyệt test phá huỷ: ghi đã xác nhận | Chủ đồ án giao project-manager, qa-reviewer xác nhận |

@@ -16,6 +16,7 @@ Nhật ký dùng AI của đồ án: AI đã làm gì, sai ở đâu, người k
 | 5 | 2026-12-23 | Lần chính thức, HITL #3, bug report | Lần chính thức hợp lệ (29 test: 21 đạt, 8 đỏ), phân loại, BUG-01 → BUG-07, `repro.sql` chạy 2 lần mỗi bug bằng script tạm ngoài repo | Review defects: thiếu khối "Đọc nhanh", priority chép theo severity, repro thiếu trạng thái trước, SQLSTATE; RTM không có cột bug (`build_rtm.py` không đọc `defects.md`), không sửa vì đổi `code_hash` | Lượt sửa; review PM đóng đợt đổi BUG-04 lên P1, BUG-06 lên Critical |
 | 6 | 2026-12-23 | CI trên GitHub | Commit test, chạy chính thức, commit kết quả, đẩy cùng lúc: `checks` và `gitleaks` xanh lần đầu | Nếu đẩy test trước lần chính thức thì CI đỏ (chưa có lần chính thức để so) | Thứ tự commit ghi ở kế hoạch 5.3 |
 | 7 | 2026-12-23 | Bài học về `code_hash` và `compare_draft.py` | Script CI (`compare_draft.py`) và mọi sửa code phải xong trước lần chính thức; review cuối và PM chỉ sửa tài liệu | Review dùng kết luận "Đạt có điều kiện" không có trong ba kết luận của qa-reviewer | Ghi thành bài học cho kit |
+| 8 | 2026-12-23 | Xác nhận cổng ủy quyền sau đợt | project-manager quyết, qa-reviewer kiểm sáu câu Q1, Q8, Q11, Q12, Q19, Q22 theo bằng chứng của lần chính thức; điền ngày bốn cổng, sửa báo cáo, kế hoạch, README; không đổi test, không chạy lại | Công thức hạn trả của Q19 dựa vào `TimeZone` của máy chủ, migration không ghim; ghi thành việc đợt sau vì sửa `db/` đổi `code_hash` | Chủ đồ án giao project-manager, qa-reviewer xác nhận thay mình |
 
 ## Chi tiết
 
@@ -30,3 +31,4 @@ Nhật ký dùng AI của đồ án: AI đã làm gì, sai ở đâu, người k
 |---|---|---|
 | 2026-12-23 | Tạo nhật ký, mục #1 → #4 | Mở đồ án |
 | 2026-12-23 | Thêm #5 → #7; kết luận ca kiểm âm của bước 0 | Review cuối F-03, F-08 |
+| 2026-12-23 | Thêm #8 | Xác nhận cổng ủy quyền |

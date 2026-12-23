@@ -3,7 +3,7 @@
 Kế hoạch kiểm thử cơ sở dữ liệu của luồng thuê và thanh toán trên bộ dữ liệu mẫu Pagila nạp vào PostgreSQL cục bộ, bằng SQL, pytest và psycopg, theo qa-agent-kit topic `database-sql`.
 
 - **Phiên bản**: 1.1 · 2026-12-23
-- **Người duyệt**: chủ đồ án · **Trạng thái**: bản 1.0 viết cùng bước 1, 2; bản 1.1 sau review PM (`reviews/pm/20261223-kickoff.md`), duyệt ngày 2026-12-23 theo ủy quyền (Q21, bảng Cổng ủy quyền của `qa-runs/pagila-rental-payment/q-and-a.md`); PM + QA xác nhận sau đợt
+- **Người duyệt**: chủ đồ án · **Trạng thái**: bản 1.0 viết cùng bước 1, 2; bản 1.1 sau review PM (`reviews/pm/20261223-kickoff.md`), duyệt ngày 2026-12-23 theo ủy quyền (Q21, bảng Cổng ủy quyền của `qa-runs/pagila-rental-payment/q-and-a.md`); PM + QA xác nhận 2026-12-23 theo giao việc của chủ đồ án
 - **Phạm vi**: Pagila DS-01 trên PostgreSQL 18.7, feature `pagila-rental-payment`
 - **Khung**: ISO/IEC/IEEE 29119-3 (mẫu Test Plan), rút gọn; `docs/qa-kit/template-test-plan-core.md`
 - **Liên quan**: `docs/qa-kit/glossary-core.md`, `docs/qa-kit/glossary-database-sql.md` · `docs/he-thong-duoc-test.md`
@@ -130,7 +130,7 @@ Thang: khả năng và ảnh hưởng Thấp / Trung bình / Cao; mức = ô cao
 | HITL #2 | `[2]` | `test-cases.csv`, `data-plan.md` | orchestrator theo ủy quyền (vai QA lead, chủ dữ liệu) | `Chốt HITL #2` |
 | HITL #3 | `[4]` | `triage.md` | orchestrator theo ủy quyền | "Quyết định HITL #3" |
 
-- Mọi quyết định ủy quyền ghi ở bảng "Cổng ủy quyền" của `q-and-a.md`; project-manager và qa-reviewer xác nhận sau đợt; chủ đồ án điền ngày xác nhận.
+- Mọi quyết định ủy quyền ghi ở bảng "Cổng ủy quyền" của `q-and-a.md`; project-manager và qa-reviewer xác nhận sau đợt. Chủ đồ án giao hai vai này điền ngày xác nhận thay mình: bốn cổng xác nhận 2026-12-23, mục "Căn cứ xác nhận" của `q-and-a.md`.
 - **Giới hạn ủy quyền**: orchestrator không tự quyết: chấp nhận rủi ro thay chủ đồ án ngoài quyết định `Deferred` của dữ liệu mẫu; sửa bản chụp; đổi AC sau HITL #1 mà không qua HITL thu nhỏ; công bố ra ngoài repo. Push lên repo của đồ án: lời giao việc của chủ đồ án cho phép commit và push ở mỗi mốc (C-35 được đáp ứng bằng lời cho phép đó, ghi ở đây).
 - Lần chạy chính thức chạy theo ủy quyền trước khi chủ đồ án xác nhận (review PM-01 đề nghị xác nhận trước): lời giao việc ủy quyền cả HITL #0 → #3 và cho xác nhận sau đợt; nếu chủ đồ án đổi câu trả lời, lần chính thức mới chạy theo rủi ro ở mục 11.
 
@@ -139,7 +139,7 @@ Thang: khả năng và ảnh hưởng Thấp / Trung bình / Cao; mức = ô cao
 | Rủi ro | Dấu hiệu | Cách xử lý | Chủ rủi ro |
 |---|---|---|---|
 | Oracle suy từ dữ liệu mẫu | Bất biến chỉ có nguồn là số đếm | Mọi số đếm thành `O-xx` và câu hỏi; review test-design kiểm C-09 | orchestrator |
-| Chủ đồ án đổi câu trả lời đã ủy quyền, hay quá hạn 2026-12-30 chưa xác nhận | Câu Q1, Q8, Q11, Q12, Q19, Q22 bị sửa; cột ngày xác nhận còn trống sau hạn | Sửa AC, TC theo HITL #2 thu nhỏ, chạy lần chính thức mới; quá hạn thì nêu ở "Cần người duyệt quyết" | chủ đồ án |
+| Câu trả lời đã ủy quyền bị đổi khi xác nhận, hay quá hạn 2026-12-30 chưa xác nhận | Câu Q1, Q8, Q11, Q12, Q19, Q22 bị sửa; cột ngày xác nhận còn trống sau hạn | Sửa AC, TC theo HITL #2 thu nhỏ, chạy lần chính thức mới; quá hạn thì nêu ở "Cần người duyệt quyết" | chủ đồ án |
 | Bản chụp hay ảnh không tải được nữa | Tải lỗi, digest không kéo được | Tạm dừng; ghim bản mới qua HITL #0 bổ sung | orchestrator |
 | CI khác lần chạy ở máy | `compare_draft.py` báo khác | Tìm nguyên nhân (hệ điều hành, thời gian), không nới so sánh | orchestrator |
 | Kết quả đồng thời khác theo môi trường | x/N khác giữa máy và CI | Thứ tự thao tác cố định trong test; ghi x/N cả hai nơi | orchestrator |
@@ -155,7 +155,7 @@ Thang: khả năng và ảnh hưởng Thấp / Trung bình / Cao; mức = ô cao
 | Rủi ro | Kết cục |
 |---|---|
 | Oracle suy từ dữ liệu mẫu | Không xảy ra: review test-design kiểm C-09; biên lấy từ schema ghi ở 2.1 |
-| Người trả lời câu hỏi là tác giả đề xuất | Đã xảy ra: sáu câu chờ chủ đồ án xác nhận |
+| Người trả lời câu hỏi là tác giả đề xuất | Đã xảy ra: sáu câu xác nhận sau đợt (2026-12-23, chủ đồ án giao PM, QA xác nhận), không câu nào đổi |
 | Bản chụp vi phạm bất biến | Đã xảy ra: 3 bất biến; xử lý bằng đối chứng âm trên dữ liệu sửa tạm |
 | CI luôn đỏ vì bug đang mở | Không xảy ra: CI xanh lần đầu nhờ `compare_draft.py` |
 | Rollback lọt, dọn sót | Không xảy ra: baseline = ở mọi lần chạy |
@@ -166,8 +166,8 @@ Thang: khả năng và ảnh hưởng Thấp / Trung bình / Cao; mức = ô cao
 
 | Câu | Trạng thái | Chờ |
 |---|---|---|
-| Q1, Q8, Q11, Q12, Q19, Q22 | Đã trả lời theo ủy quyền | Xác nhận của chủ đồ án (ảnh hưởng lớn tới kết luận) |
-| Q2 → Q7, Q9, Q10, Q13 → Q18, Q20, Q21, Q23 | Đã trả lời theo ủy quyền | Xác nhận chung sau đợt |
+| Q1, Q8, Q11, Q12, Q19, Q22 | Đã trả lời theo ủy quyền; xác nhận 2026-12-23 (chủ đồ án giao PM, QA xác nhận) | Không |
+| Q2 → Q7, Q9, Q10, Q13 → Q18, Q20, Q21, Q23 | Đã trả lời theo ủy quyền; xác nhận chung cùng bốn cổng 2026-12-23 | Không |
 - Giả định: requirement là bản mô phỏng; "bug" là lệch so với ticket đó, không phải lỗi được tác giả Pagila công nhận.
 
 ## Ghi chú
@@ -189,3 +189,4 @@ Thang: khả năng và ảnh hưởng Thấp / Trung bình / Cao; mức = ô cao
 |---|---|---|---|
 | 2026-12-23 | 1.0 | Tạo kế hoạch | CK-KICKOFF-14 |
 | 2026-12-23 | 1.1 | Nguồn gốc quy tắc (2.1), thang rủi ro, priority, bug đã biết, tái hiện độc lập, CI (5.3), ngân sách, tiêu chí bắt đầu / kết thúc / tạm dừng / chạy lại, thêm 6 rủi ro, câu chờ xác nhận | Review PM PM-03 → PM-12 |
+| 2026-12-23 | 1.1 | Trạng thái xác nhận ở đầu file, mục 10, 11, 11.1, 12: cổng ủy quyền và sáu câu đã xác nhận; không đổi phạm vi, tiêu chí | Chủ đồ án giao project-manager, qa-reviewer xác nhận |

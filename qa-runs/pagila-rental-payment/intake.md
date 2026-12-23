@@ -14,7 +14,7 @@ Tóm lược lời giao việc của chủ đồ án (không chép nguyên văn 
 - Kiểm thử luồng thuê và thanh toán của Pagila: function `film_in_stock`, `inventory_held_by_customer`, trigger `last_updated`, bảng `payment` chia phân vùng, cùng một migration mở rộng / thu hẹp do đồ án tự viết (lên, xuống, lên lại).
 - Chinook chỉ dùng trong test mẫu của code mẫu, không thành feature.
 - Số bất thường đã thấy trên dữ liệu mẫu là câu hỏi requirement ở bước 1, không phải bug; oracle lấy từ requirement, không từ dữ liệu.
-- Chủ đồ án giao HITL #0 → #3 cho orchestrator; project-manager và qa-reviewer xác nhận sau đợt.
+- Chủ đồ án giao HITL #0 → #3 cho orchestrator; project-manager và qa-reviewer xác nhận sau đợt (đã xác nhận 2026-12-23, bảng Cổng ủy quyền của `q-and-a.md`).
 
 ## 2. Nguồn đã kiểm kê
 
@@ -94,3 +94,4 @@ Test phá huỷ: [orchestrator theo ủy quyền | chỉ trên CSDL dùng một 
 |---|---|---|
 | 2026-12-23 | Tạo phiếu tiếp nhận | `[0a]` |
 | 2026-12-23 | Mức đọc nguồn, RN-01 → RN-05, bảng đọc làm tham chiếu; ghi mốc `Chốt HITL #0` sau review và lượt sửa; người duyệt test phá huỷ là orchestrator, chủ đồ án xác nhận sau đợt | Review intake I-01 → I-06 |
+| 2026-12-23 | Mục 1: ghi cổng ủy quyền đã xác nhận | Chủ đồ án giao project-manager, qa-reviewer xác nhận |
