@@ -9,6 +9,15 @@
 - **Phiên bản kit**: qa-agent-kit v0.2.0-dev+37c4203 (nhãn do `kickoff-copy.mjs` in khi dựng đồ án), bản trước khi đưa bài học của đồ án này về kit
 - **Cập nhật**: 2026-12-23
 
+## Summary (English)
+
+- **System under test**: Pagila (commit `6ea53f8`, from `pagila-v4.1.2`) on PostgreSQL 18.7 with pgvector, run locally with Docker
+- **Scope**: rental and payment flow: `rental`, `inventory`, `payment` (55 partitions), `film_in_stock`, `inventory_held_by_customer`, the `last_updated` trigger, and the project's expand / contract migration (due date `due_date`)
+- **Outcome**: one valid official run, 25 TC (29 tests): 21 passed, 8 red; 6/11 AC met; 4 High product bugs (missing constraints, expired partitions) and 3 data-quality bugs in the snapshot (1 Critical), measured against a simulated requirement
+- **Approach**: SQL, pytest and psycopg; every invariant has a negative control that must turn red; a run leaves no trace (row counts and content hashes compared before and after); the official run passes a gate (approval labels, committed files, pinned digest); CI repeats a draft run that must reproduce the official run test by test
+- **How to run**: sections [Thử nhanh bằng Docker](#thử-nhanh-bằng-docker) and [Cách chạy chính thức](#cách-chạy-chính-thức) (in Vietnamese)
+- **Documents**: [test completion report](docs/test-completion-report-20261223.md), [test plan](docs/ke-hoach-kiem-thu.md), [bug reports](qa-runs/pagila-rental-payment/defects.md), [traceability matrix](qa-runs/pagila-rental-payment/rtm.md)
+
 ## Tóm tắt
 
 Đồ án chạy trọn quy trình kiểm thử CSDL trên một luồng: tiếp nhận, khám phá chỉ đọc, câu hỏi requirement, bất biến có nguồn, test case, kế hoạch dữ liệu ba lớp, test pytest có đối chứng âm, một lần chạy chính thức có dấu vân tay môi trường, phân loại, bug report kèm SQL tái hiện, RTM sinh bằng script và báo cáo hoàn tất.
@@ -241,3 +250,4 @@ Pagila phát hành theo PostgreSQL License; PostgreSQL và pgvector theo Postgre
 |---|---|
 | 2026-12-23 | Tạo README của đồ án |
 | 2026-12-23 | Kết quả: cổng ủy quyền và sáu câu then chốt đã xác nhận, nhóm 1 đạt 6/6 |
+| 2026-12-24 | Thêm mục Summary (English) |
